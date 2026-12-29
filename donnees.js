@@ -47,13 +47,13 @@
   }
 
   // ---------- champs ----------
-  const J = [['regulation', 'JalonRegulation'], ['activation', 'JalonActivation'], ['primo', 'JalonPrimo'], ['cadrage', 'JalonCadrage'], ['plan', 'JalonPlan'], ['oeuvre', 'JalonOeuvre'], ['eval', 'JalonEvaluation'], ['cloture', 'JalonCloture']];
+  const J = [['regulation', 'JalonRegulation'], ['activation', 'JalonActivation'], ['primo', 'JalonPrimo'], ['cadrage', 'JalonCadrage'], ['plan', 'JalonPlan'], ['oeuvre', 'JalonOeuvre'], ['eval', 'JalonEvaluation'], ['cloture', 'JalonCloture'], ['projet', 'JalonProjet']];
   const DATES = new Set(['DateDemande', 'SignatureACI', 'AccordARS', 'ProchaineEcheance', ...J.map(j => j[1])]);
   const LIGNES = new Set(['Suivi', 'Echeances', 'Actions', 'Navettes', 'Contacts', 'AutresDemandes', 'Professions', 'NotesInternes']); // une information par ligne : fusion ligne à ligne
   const EQUIPE = ['Title', 'NumEquipe', 'FINESS', 'Commune', 'Departement', 'Adresse', 'Existence', 'Sites', 'NombreSites', 'CPTS', 'AdhesionFEMAS', 'SignatureACI', 'ProjetSante', 'FormeJuridique', 'Statuts', 'ReglementInterieur', 'Professions', 'Leader', 'Coordination', 'CoordinationType', 'CoordinationTemps', 'Contacts', 'AutresDemandes'];
   const DEMANDE = ['Code', 'DateDemande', 'Canal', 'Origine', 'Nature', 'Interlocuteur', 'Demande', 'DemandeFormulee', 'NotesInternes', 'Thematiques', 'MotifPrincipal', 'Urgence', 'Parcours', 'Etape', 'Statut', 'TypeAccompagnement', 'PhaseVie', 'Referent', 'QuiALaMain', 'AccordARS', 'SuiteDonnee', 'Solution', 'PointSituation', 'Echeances', 'ProchaineEcheance', 'Actions', 'Suivi', 'Navettes', 'Dossier', ...J.map(j => j[1])];
   const CHAMPS = [...EQUIPE, ...DEMANDE];
-  const FACULTATIFS = ['DemandeFormulee', 'NotesInternes']; // colonnes ajoutées après la V1 : l'appli fonctionne sans elles, mais n'enregistre pas ces champs
+  const FACULTATIFS = ['DemandeFormulee', 'NotesInternes', 'JalonProjet']; // colonnes ajoutées après la V1 : l'appli fonctionne sans elles, mais n'enregistre pas ces champs
   const paris = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris' });
   const jour = v => { if (!v) return ''; const t = new Date(v); return isNaN(t) ? '' : paris.format(t) };
   const auj = () => paris.format(new Date());
