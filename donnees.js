@@ -132,7 +132,7 @@
   async function verifier() {
     let cols;
     try { cols = (await appel(LISTE() + '/columns?$top=200')).value }
-    catch (e) { if (e.status === 404) throw new Error('La liste « ' + C.liste + ' » n\'existe pas encore sur le site CPOMOS.'); if (e.status === 403) throw new Error('Votre compte n\'a pas accès à la liste « ' + C.liste + ' » du site CPOMOS.'); throw e }
+    catch (e) { if (e.status === 404) throw new Error('La liste « ' + C.liste + ' » est introuvable, ou votre compte n\'y a pas accès. Elle est réservée aux salariés de la FEMAS.'); if (e.status === 403) throw new Error('Votre compte n\'a pas accès à la liste « ' + C.liste + ' » du site CPOMOS.'); throw e }
     const abs = CHAMPS.filter(k => !cols.some(c => c.name === k));
     if (abs.length) throw new Error('Colonnes absentes de la liste : ' + abs.join(', ') + '.');
     const ref = cols.find(c => c.name === 'Referent');
