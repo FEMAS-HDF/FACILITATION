@@ -1,0 +1,6 @@
+# Jamais de vraies données dans le dépôt
+*.xlsx
+*.csv
+*.docx
+*.pdf
+.DS_Store

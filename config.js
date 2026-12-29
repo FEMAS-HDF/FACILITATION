@@ -1,0 +1,13 @@
+// Réglages de l'appli « Suivi des facilitations » (FEMAS HDF).
+// Ces identifiants ne sont pas des secrets : ils désignent l'appli inscrite dans Entra ID et l'emplacement des données.
+// Les droits restent ceux de la personne connectée sur le site SharePoint CPOMOS.
+window.FACONFIG = {
+  clientId: 'cd70cc48-6c14-4fa6-87fc-1dee82741e47', // Entra ID : application « FACILITATION »
+  tenantId: '2fd5f607-3a7c-4f83-bcf4-f93150a483d3', // annuaire FEMAS Hauts-de-France
+  siteId: 'femashdf.sharepoint.com,f1b9f760-81d6-4a8d-acb7-d215460e0901,f44c56ed-0ade-452f-9692-3d9216aa2204', // site CPOMOS
+  liste: 'Suivi facilitations',                     // liste SharePoint, une ligne par demande
+  driveId: 'b!YPe58daBjUqst9IVRg4JAe1WTPTeCi9FlpI9khaqIgQShjkazWshQaffxVQjrt5Z', // bibliothèque Documents de CPOMOS
+  dossiers: 'PACTE/FACILITATION',                   // puis /<année>/<équipe>
+  rafraichir: 300000,                               // relecture toutes les 5 minutes
+  scopes: ['User.Read', 'Sites.ReadWrite.All']
+};

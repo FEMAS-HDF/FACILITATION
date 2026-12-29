@@ -1,0 +1,404 @@
+{
+ "liste": "Suivi facilitations",
+ "site": "CPOMOS",
+ "remarque": "La colonne Title porte le nom de l'équipe. Les choix de Referent se règlent dans SharePoint, pas ici.",
+ "colonnes": [
+  {
+   "nom": "NumEquipe",
+   "titre": "N° équipe",
+   "type": "Number"
+  },
+  {
+   "nom": "FINESS",
+   "titre": "FINESS",
+   "type": "Text"
+  },
+  {
+   "nom": "Commune",
+   "titre": "Commune",
+   "type": "Text"
+  },
+  {
+   "nom": "Departement",
+   "titre": "Département",
+   "type": "Choice",
+   "choix": [
+    "02",
+    "59",
+    "60",
+    "62",
+    "80"
+   ]
+  },
+  {
+   "nom": "Adresse",
+   "titre": "Adresse",
+   "type": "Text"
+  },
+  {
+   "nom": "Existence",
+   "titre": "Équipe existante ou en projet",
+   "type": "Choice",
+   "choix": [
+    "En projet",
+    "Existante"
+   ]
+  },
+  {
+   "nom": "Sites",
+   "titre": "Sites",
+   "type": "Choice",
+   "choix": [
+    "Mono site",
+    "Multisite"
+   ]
+  },
+  {
+   "nom": "NombreSites",
+   "titre": "Nombre de sites",
+   "type": "Number"
+  },
+  {
+   "nom": "CPTS",
+   "titre": "CPTS",
+   "type": "Text"
+  },
+  {
+   "nom": "AdhesionFEMAS",
+   "titre": "Adhésion FEMAS",
+   "type": "Text"
+  },
+  {
+   "nom": "SignatureACI",
+   "titre": "Signature ACI",
+   "type": "DateTime"
+  },
+  {
+   "nom": "ProjetSante",
+   "titre": "Projet de santé",
+   "type": "Text"
+  },
+  {
+   "nom": "FormeJuridique",
+   "titre": "Forme juridique",
+   "type": "Choice",
+   "choix": [
+    "SISA",
+    "Association",
+    "Autre"
+   ]
+  },
+  {
+   "nom": "Statuts",
+   "titre": "Statuts",
+   "type": "Text"
+  },
+  {
+   "nom": "ReglementInterieur",
+   "titre": "Règlement intérieur",
+   "type": "Text"
+  },
+  {
+   "nom": "Professions",
+   "titre": "Professions",
+   "type": "Note"
+  },
+  {
+   "nom": "Leader",
+   "titre": "Leader",
+   "type": "Text"
+  },
+  {
+   "nom": "Coordination",
+   "titre": "Coordination",
+   "type": "Text"
+  },
+  {
+   "nom": "CoordinationType",
+   "titre": "Coordination interne ou externe",
+   "type": "Choice",
+   "choix": [
+    "Interne",
+    "Externe"
+   ]
+  },
+  {
+   "nom": "CoordinationTemps",
+   "titre": "Coordination, temps et formation",
+   "type": "Text"
+  },
+  {
+   "nom": "Contacts",
+   "titre": "Contacts",
+   "type": "Note"
+  },
+  {
+   "nom": "AutresDemandes",
+   "titre": "Autres demandes FEMAS",
+   "type": "Note"
+  },
+  {
+   "nom": "Code",
+   "titre": "Code",
+   "type": "Text"
+  },
+  {
+   "nom": "DateDemande",
+   "titre": "Date de la demande",
+   "type": "DateTime"
+  },
+  {
+   "nom": "Canal",
+   "titre": "Canal",
+   "type": "Choice",
+   "choix": [
+    "Téléphone",
+    "Mail",
+    "Rencontre",
+    "Formulaire",
+    "Autre"
+   ]
+  },
+  {
+   "nom": "Origine",
+   "titre": "Origine",
+   "type": "Choice",
+   "choix": [
+    "Équipe",
+    "ARS",
+    "CPAM",
+    "CPTS",
+    "FEMAS",
+    "Autre"
+   ]
+  },
+  {
+   "nom": "Nature",
+   "titre": "Nature de la demande",
+   "type": "Choice",
+   "choix": [
+    "Individuelle",
+    "Collective",
+    "Institutionnelle",
+    "Relayée"
+   ]
+  },
+  {
+   "nom": "Interlocuteur",
+   "titre": "Interlocuteur, fonction",
+   "type": "Text"
+  },
+  {
+   "nom": "Demande",
+   "titre": "Demande formulée",
+   "type": "Note"
+  },
+  {
+   "nom": "Thematiques",
+   "titre": "Thématiques",
+   "type": "Note"
+  },
+  {
+   "nom": "MotifPrincipal",
+   "titre": "Motif principal",
+   "type": "Choice",
+   "choix": [
+    "Règles et statuts",
+    "Ressources et ACI",
+    "Projets et priorités",
+    "Engagement de l'équipe",
+    "Tensions interpersonnelles",
+    "Coordination pluriprofessionnelle",
+    "Fonction de coordination",
+    "Leadership et transmission",
+    "Locaux, bail, assurance"
+   ]
+  },
+  {
+   "nom": "Urgence",
+   "titre": "Urgence perçue",
+   "type": "Choice",
+   "choix": [
+    "Faible",
+    "Modérée",
+    "Élevée"
+   ]
+  },
+  {
+   "nom": "Parcours",
+   "titre": "Parcours",
+   "type": "Choice",
+   "choix": [
+    "Complet",
+    "Conseil ponctuel"
+   ]
+  },
+  {
+   "nom": "Etape",
+   "titre": "Étape",
+   "type": "Choice",
+   "choix": [
+    "Accueillir",
+    "Diagnostiquer",
+    "Accompagner",
+    "Évaluer"
+   ]
+  },
+  {
+   "nom": "Statut",
+   "titre": "Statut",
+   "type": "Choice",
+   "choix": [
+    "En cours",
+    "En attente",
+    "Clos",
+    "Sans suite"
+   ]
+  },
+  {
+   "nom": "TypeAccompagnement",
+   "titre": "Type d'accompagnement",
+   "type": "Choice",
+   "choix": [
+    "Conseil ponctuel",
+    "Soutien collaboratif",
+    "Capitalisation & partage",
+    "Compagnonnage",
+    "Audit fonctionnel"
+   ]
+  },
+  {
+   "nom": "PhaseVie",
+   "titre": "Phase de vie",
+   "type": "Choice",
+   "choix": [
+    "Préfiguration / Émergence",
+    "Création / Installation",
+    "Consolidation / Développement",
+    "Reconfiguration / Évolution"
+   ]
+  },
+  {
+   "nom": "Referent",
+   "titre": "Référent FEMAS",
+   "type": "Choice",
+   "choix": []
+  },
+  {
+   "nom": "QuiALaMain",
+   "titre": "Qui a la main",
+   "type": "Choice",
+   "choix": [
+    "FEMAS",
+    "Équipe",
+    "ARS",
+    "Expert"
+   ]
+  },
+  {
+   "nom": "AccordARS",
+   "titre": "Accord ARS",
+   "type": "DateTime"
+  },
+  {
+   "nom": "SuiteDonnee",
+   "titre": "Suite donnée",
+   "type": "Choice",
+   "choix": [
+    "Activée",
+    "Conseil donné",
+    "Orientée",
+    "Sans suite"
+   ]
+  },
+  {
+   "nom": "Solution",
+   "titre": "Solution",
+   "type": "Choice",
+   "choix": [
+    "Plan d'action mis en œuvre",
+    "Résolu par l'équipe",
+    "Relais prestataire",
+    "Relais appui FEMAS",
+    "Orientée vers une médiation",
+    "Orientée ailleurs",
+    "Refusé par l'équipe"
+   ]
+  },
+  {
+   "nom": "PointSituation",
+   "titre": "Où en est-on",
+   "type": "Note"
+  },
+  {
+   "nom": "Echeances",
+   "titre": "Échéances",
+   "type": "Note"
+  },
+  {
+   "nom": "ProchaineEcheance",
+   "titre": "Prochaine échéance",
+   "type": "DateTime"
+  },
+  {
+   "nom": "Actions",
+   "titre": "Actions ouvertes",
+   "type": "Note"
+  },
+  {
+   "nom": "Suivi",
+   "titre": "Suivi",
+   "type": "Note"
+  },
+  {
+   "nom": "Navettes",
+   "titre": "Fiches navettes",
+   "type": "Note"
+  },
+  {
+   "nom": "Dossier",
+   "titre": "Dossier (année/équipe)",
+   "type": "Text"
+  },
+  {
+   "nom": "JalonRegulation",
+   "titre": "Jalon régulation",
+   "type": "DateTime"
+  },
+  {
+   "nom": "JalonActivation",
+   "titre": "Jalon activation",
+   "type": "DateTime"
+  },
+  {
+   "nom": "JalonPrimo",
+   "titre": "Jalon primo diagnostic",
+   "type": "DateTime"
+  },
+  {
+   "nom": "JalonCadrage",
+   "titre": "Jalon cadrage",
+   "type": "DateTime"
+  },
+  {
+   "nom": "JalonPlan",
+   "titre": "Jalon plan d'action remis",
+   "type": "DateTime"
+  },
+  {
+   "nom": "JalonOeuvre",
+   "titre": "Jalon mise en œuvre",
+   "type": "DateTime"
+  },
+  {
+   "nom": "JalonEvaluation",
+   "titre": "Jalon évaluation à distance",
+   "type": "DateTime"
+  },
+  {
+   "nom": "JalonCloture",
+   "titre": "Jalon clôture",
+   "type": "DateTime"
+  }
+ ]
+}
