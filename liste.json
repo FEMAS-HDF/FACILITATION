@@ -199,6 +199,11 @@
    "type": "Note"
   },
   {
+   "nom": "NotesInternes",
+   "titre": "Notes internes",
+   "type": "Note"
+  },
+  {
    "nom": "Thematiques",
    "titre": "Thématiques",
    "type": "Note"

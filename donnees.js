@@ -49,11 +49,11 @@
   // ---------- champs ----------
   const J = [['regulation', 'JalonRegulation'], ['activation', 'JalonActivation'], ['primo', 'JalonPrimo'], ['cadrage', 'JalonCadrage'], ['plan', 'JalonPlan'], ['oeuvre', 'JalonOeuvre'], ['eval', 'JalonEvaluation'], ['cloture', 'JalonCloture']];
   const DATES = new Set(['DateDemande', 'SignatureACI', 'AccordARS', 'ProchaineEcheance', ...J.map(j => j[1])]);
-  const LIGNES = new Set(['Suivi', 'Echeances', 'Actions', 'Navettes', 'Contacts', 'AutresDemandes', 'Professions']); // une information par ligne : fusion ligne à ligne
+  const LIGNES = new Set(['Suivi', 'Echeances', 'Actions', 'Navettes', 'Contacts', 'AutresDemandes', 'Professions', 'NotesInternes']); // une information par ligne : fusion ligne à ligne
   const EQUIPE = ['Title', 'NumEquipe', 'FINESS', 'Commune', 'Departement', 'Adresse', 'Existence', 'Sites', 'NombreSites', 'CPTS', 'AdhesionFEMAS', 'SignatureACI', 'ProjetSante', 'FormeJuridique', 'Statuts', 'ReglementInterieur', 'Professions', 'Leader', 'Coordination', 'CoordinationType', 'CoordinationTemps', 'Contacts', 'AutresDemandes'];
-  const DEMANDE = ['Code', 'DateDemande', 'Canal', 'Origine', 'Nature', 'Interlocuteur', 'Demande', 'DemandeFormulee', 'Thematiques', 'MotifPrincipal', 'Urgence', 'Parcours', 'Etape', 'Statut', 'TypeAccompagnement', 'PhaseVie', 'Referent', 'QuiALaMain', 'AccordARS', 'SuiteDonnee', 'Solution', 'PointSituation', 'Echeances', 'ProchaineEcheance', 'Actions', 'Suivi', 'Navettes', 'Dossier', ...J.map(j => j[1])];
+  const DEMANDE = ['Code', 'DateDemande', 'Canal', 'Origine', 'Nature', 'Interlocuteur', 'Demande', 'DemandeFormulee', 'NotesInternes', 'Thematiques', 'MotifPrincipal', 'Urgence', 'Parcours', 'Etape', 'Statut', 'TypeAccompagnement', 'PhaseVie', 'Referent', 'QuiALaMain', 'AccordARS', 'SuiteDonnee', 'Solution', 'PointSituation', 'Echeances', 'ProchaineEcheance', 'Actions', 'Suivi', 'Navettes', 'Dossier', ...J.map(j => j[1])];
   const CHAMPS = [...EQUIPE, ...DEMANDE];
-  const FACULTATIFS = ['DemandeFormulee']; // colonne ajoutée après la V1 : l'appli fonctionne sans elle, mais n'enregistre pas ce champ
+  const FACULTATIFS = ['DemandeFormulee', 'NotesInternes']; // colonnes ajoutées après la V1 : l'appli fonctionne sans elles, mais n'enregistre pas ces champs
   const paris = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris' });
   const jour = v => { if (!v) return ''; const t = new Date(v); return isNaN(t) ? '' : paris.format(t) };
   const auj = () => paris.format(new Date());
@@ -110,7 +110,7 @@
     const j = {}; if (r.DateDemande) j.demande = r.DateDemande; J.forEach(([k, c]) => { if (r[c]) j[k] = r[c] });
     const themes = String(r.Thematiques).split('\n').map(t => TH.indexOf(t.trim())).filter(i => i >= 0), mo = TH.indexOf(r.MotifPrincipal);
     return {
-      id, e: Math.round(+r.NumEquipe || 0), date: r.DateDemande, code: r.Code, canal: r.Canal, origine: r.Origine, portee: r.Nature, par: r.Interlocuteur, demande: r.Demande, form: r.DemandeFormulee || '', themes, motif: mo < 0 ? '' : mo, urg: r.Urgence, parcours: r.Parcours || 'Complet',
+      id, e: Math.round(+r.NumEquipe || 0), date: r.DateDemande, code: r.Code, canal: r.Canal, origine: r.Origine, portee: r.Nature, par: r.Interlocuteur, demande: r.Demande, form: r.DemandeFormulee || '', note: r.NotesInternes || '', themes, motif: mo < 0 ? '' : mo, urg: r.Urgence, parcours: r.Parcours || 'Complet',
       etape: Math.max(1, ETAPES.indexOf(r.Etape)), statut: STATUTS.includes(r.Statut) ? r.Statut : 'À préciser', type: r.TypeAccompagnement, phase: r.PhaseVie, ref: r.Referent, main: r.QuiALaMain || 'FEMAS', accord: r.AccordARS, suite: r.SuiteDonnee, sol: r.Solution, point: r.PointSituation,
       ech: lire(r.Echeances, EC.un, EC.ec), act: lire(r.Actions, AC.un, AC.ec), sv: lire(r.Suivi, SV.un, SV.ec), nv: lire(r.Navettes, NV.un, NV.ec), dossier: r.Dossier, j
     };
@@ -121,7 +121,7 @@
     const r = {
       Title: e.nom, NumEquipe: e.id, FINESS: String(e.finess || '').replace(/\s/g, ''), Commune: e.commune, Departement: e.dep, Adresse: e.adr, Existence: e.exist, Sites: e.site, NombreSites: +e.nbs || 1, CPTS: e.cpts, AdhesionFEMAS: e.adhesion, SignatureACI: e.aci, ProjetSante: e.ps, FormeJuridique: e.forme, Statuts: e.statuts, ReglementInterieur: e.ri,
       Professions: e.pro.map(p => p[1] ? p[1] + ' ' + p[0] : p[0]).join('\n'), Leader: e.leader, Coordination: e.coordo, CoordinationType: e.coType, CoordinationTemps: e.coTps, Contacts: ecrireTout(e.ct, CT.ec), AutresDemandes: ecrireTout(e.aut, AU.ec),
-      Code: f.code, DateDemande: f.date, Canal: f.canal, Origine: f.origine, Nature: f.portee, Interlocuteur: f.par, Demande: f.demande, DemandeFormulee: f.form || '', Thematiques: f.themes.map(i => TH[i]).join('\n'), MotifPrincipal: f.motif === '' ? '' : TH[f.motif], Urgence: f.urg, Parcours: f.parcours, Etape: ETAPES[f.etape], Statut: f.statut === 'À préciser' ? '' : f.statut, TypeAccompagnement: f.type, PhaseVie: f.phase, Referent: f.ref, QuiALaMain: f.main, AccordARS: f.accord, SuiteDonnee: f.suite, Solution: f.sol, PointSituation: f.point,
+      Code: f.code, DateDemande: f.date, Canal: f.canal, Origine: f.origine, Nature: f.portee, Interlocuteur: f.par, Demande: f.demande, DemandeFormulee: f.form || '', NotesInternes: f.note || '', Thematiques: f.themes.map(i => TH[i]).join('\n'), MotifPrincipal: f.motif === '' ? '' : TH[f.motif], Urgence: f.urg, Parcours: f.parcours, Etape: ETAPES[f.etape], Statut: f.statut === 'À préciser' ? '' : f.statut, TypeAccompagnement: f.type, PhaseVie: f.phase, Referent: f.ref, QuiALaMain: f.main, AccordARS: f.accord, SuiteDonnee: f.suite, Solution: f.sol, PointSituation: f.point,
       Echeances: ecrireTout(up, EC.ec), ProchaineEcheance: pro, Actions: ecrireTout(f.act, AC.ec), Suivi: ecrireTout(f.sv, SV.ec), Navettes: ecrireTout(f.nv, NV.ec), Dossier: f.dossier
     };
     J.forEach(([k, c]) => { r[c] = f.j[k] || '' });
