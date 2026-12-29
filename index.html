@@ -121,10 +121,10 @@ dialog{width:min(430px,94vw)}dialog.wide{width:min(720px,94vw)}dialog .fg{grid-t
 .id h3.st{border:0;padding:0}.hd h3.st{font-size:11.5px;font-weight:400}
 </style>
 <dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
-<script>window.BUILD='20261229113006';</script>
+<script>window.BUILD='20261229113315';</script>
 <script src="lib/msal-browser.min.js"></script>
-<script src="config.js?v=20261229113006"></script>
-<script src="donnees.js?v=20261229113006"></script>
+<script src="config.js?v=20261229113315"></script>
+<script src="donnees.js?v=20261229113315"></script>
 <script>
 {
 const DATA=window.FACDATA;
@@ -212,7 +212,7 @@ function fiche(){const e=getE(),fs=F.filter(f=>f.e==cur).sort((a,b)=>a.date<b.da
  <div class="fi"><div class="vt" role="tablist" aria-orientation="vertical">${NT.map(([k,t])=>`<button role="tab" data-nt="${k}" aria-selected="${nt==k}">${k=='nav'?ic('nav')+'<span>'+t+'</span>'+(sg?'<em>à envoyer</em>':''):t}${cnt[k]!=null?`<span>${cnt[k]}</span>`:''}</button>`).join('')}</div><div class="vc" role="tabpanel">${PAN[nt](e,f,fs)}</div></div>`}
 const PH_={'Appel':'Avec qui, à quel sujet','Mail':'Objet du mail','Rencontre':'Objet, nombre de présents','Visio':'Objet, nombre de présents','Entretien':'Fonction de la personne reçue','Atelier':'Thème, nombre de présents','Commission':'Ce qui a été examiné','Travail interne':'Ce qui a été préparé','Note':'Fait à retenir'};
 const DUR=[['','Durée'],['0.25','15 min'],['0.5','30 min'],['1','1 h'],['1.5','1 h 30'],['2','2 h'],['3','3 h'],['4','4 h'],['7','1 jour']];let sty='Appel';
-const docL=(l,e)=>l.map(x=>`<button class="ln d" data-doc="${e.docs.indexOf(x)}"><span class="ext">${esc(x.x)}</span><b>${esc(x.n)}</b><span class="mute">${esc(x.c)}</span><span class="mute">${fr(x.d)}</span></button>`).join('');
+const docL=(l,e)=>l.map(x=>`<button class="ln d" data-doc="${e.docs.indexOf(x)}"><span class="ext">${esc(x.x)}</span><span><b>${esc(x.n)}</b>${x.s?` <span class="mute">dans ${esc(x.s)}</span>`:''}</span><span class="mute">${esc(x.c)}</span><span class="mute">${fr(x.d)}</span></button>`).join('');
 const PAN={
 suivi:(e,f)=>{const up=f.ech.filter(x=>!x.ok).sort((a,b)=>a.d<b.d?-1:1);return `<form class="sf" id="fs"><div class="ty" role="radiogroup" aria-label="Type d'échange">${KIND.map((k,i)=>`<label title="${k}"><input type="radio" name="s-ty" id="s-ty${i}" value="${k}" aria-label="${k}" ${k==sty?'checked':''}>${ic(k)}</label>`).join('')}<output id="s-lab">${sty}</output></div><div class="l2"><input type="text" id="s-txt" placeholder="${PH_[sty]}" aria-label="Contenu" autocomplete="off" required><input type="date" id="s-date" value="${NOW}" aria-label="Date" required><select id="s-h" aria-label="Durée">${DUR.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select><button class="btn ok" id="s-go">Ajouter</button></div></form>
  <div class="sv2"><div>${up.length?`<h3 class="st">À venir</h3>${up.map(x=>`<div class="jl ${x.d<NOW?'late':''}">${ic(x.k,x.k)}<span>${fr(x.d)}</span><span>${esc(x.o)}</span><button class="btn" data-fait="${f.ech.indexOf(x)}">Fait</button></div>`).join('')}<div style="height:18px"></div>`:''}<h3 class="st">Réalisé, ${h(hrs(f))}</h3>${f.sv.map(l=>`<div class="jl ${['Travail interne','Note'].includes(l.k)?'int':''}">${ic(l.k,l.k)}<span class="mute">${fr(l.d)}</span><span>${esc(l.t)}</span><span class="mute">${l.h?h(l.h):''}</span></div>`).join('')}</div>
@@ -270,7 +270,7 @@ function open(e,f,t){pushH();V='fiche';cur=+e;dem=f?+f:null;nt=t||'suivi';draw()
 let tt;function toast(t,u){undo=u||null;$('#toast').innerHTML=esc(t)+(u?'<button id="undo">Annuler</button>':'');$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,5000)}
 const D=$('#dlg'),shut=()=>{D.close();draft={}},inp=(id,l,x='',v='')=>`<label>${l}<input id="${id}" maxlength="255" value="${esc(draft[id]??v)}" ${x}></label>`,sel=(id,l,a,v)=>`<label>${l}<select id="${id}">${a.map(o=>`<option ${o==(draft[id]??v)?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`,area=(id,l,v='',r=2,x='')=>`<label class="wide">${l}<textarea id="${id}" rows="${r}" ${x}>${esc(draft[id]??v)}</textarea></label>`,val=i=>$('#'+i).value.trim(),acts=t=>`<div class="row" style="margin-top:18px"><button class="btn go">${t}</button><button type="button" class="btn" data-x>Annuler</button></div>`;
 let dk='';function dlg(k,html,fn){dk=k;D.innerHTML=`<form>${html}</form>`;$('form',D).onsubmit=ev=>{ev.preventDefault();fn()};D.className='';if(!D.open)D.showModal()}
-const log=(f,k,t,H,dt=NOW)=>{f.sv.unshift(s(dt,k,t,H));f.sv.sort((a,b)=>a.d<b.d?1:-1)}, code=()=>{const m=NOW.slice(0,7).replace('-',' ');return m+' · '+String(F.filter(f=>f.code.startsWith(m)).length+1).padStart(2,'0')};
+const log=(f,k,t,H,dt=NOW)=>{f.sv.unshift(s(dt,k,t,H));f.sv.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0)}, code=()=>{const m=NOW.slice(0,7).replace('-',' ');return m+' · '+String(F.filter(f=>f.code.startsWith(m)).length+1).padStart(2,'0')};
 const mName=m=>`${m.n} (${m.c}${M.filter(x=>x.n==m.n&&x.c==m.c).length>1?', '+m.a:''})`, findM=v=>M.find(m=>norm(mName(m))==norm(v)), findE=v=>{const m=findM(v);return E.find(x=>norm(x.nom)==norm(v)||m&&x.finess.replace(/ /g,'')==m.f)};
 const FORMS={
 sol(e,m){if(m)draft['n-eq']=mName(m);dlg('sol',`<h2>Nouvelle sollicitation</h2><p class="mute">L'équipe, la date et la demande suffisent pour laisser une trace.</p><div class="fg"><label class="wide">Équipe (obligatoire)<input id="n-eq" list="eqs" autocomplete="off" required value="${esc(draft['n-eq']??e?.nom??'')}"><datalist id="eqs">${E.map(x=>`<option value="${esc(x.nom)}">${esc(x.commune)}, déjà suivie</option>`).join('')}${M.map(m=>`<option value="${esc(mName(m))}">FINESS ${m.f}</option>`).join('')}</datalist><span id="known"></span></label>${area('n-dem','Demande, dans les mots de l\'équipe (obligatoire)','',2,'required')}${inp('n-date','Date (obligatoire)','type="date" required',NOW)}${sel('n-can','Canal',CAN)}${sel('n-ori','Origine',ORI)}${inp('n-par','Interlocuteur, fonction')}${inp('n-com','Commune','',e?.commune)}${sel('n-dep','Département',DEP.map(x=>x[0]).sort(),e?.dep)}${sel('n-por','Nature de la demande',['Individuelle','Collective','Institutionnelle','Relayée'])}${sel('n-urg','Urgence perçue',['Faible','Modérée','Élevée'],'Modérée')}${champRef('n-ref',moiRef())}<div class="wide"><span class="mute" style="font-size:12px">Thématiques, dans l'ordre d'affichage la première devient le motif principal</span><div class="ch" style="margin-top:5px">${TH.map((t,i)=>`<label><input type="checkbox" class="th" id="n-t${i}" value="${i}" ${draft['n-t'+i]?'checked':''}>${esc(t)}</label>`).join('')}</div></div></div>${acts('Enregistrer')}`,()=>{
@@ -367,7 +367,7 @@ const refait=e=>{if(V=='fiche'&&cur==e.id&&(nt=='docs'||nt=='ident'||nt=='nav')&
 async function chargeDocs(e,force){if(DATA.demo||e.docT=='lu'&&!force||e.docT=='cours')return;e.docT='cours';e.docErr='';
  try{const dos={},docs=[],vus=new Set();for(const y of [...new Set(F.filter(f=>f.e==e.id).map(an4))].filter(Boolean)){const D_=await DATA.annee(y),dit=F.find(f=>f.e==e.id&&f.dossier.startsWith(y+'/'))?.dossier.split('/').pop(),c=cles(e.commune),n=cles(e.nom),k=D_.find(x=>dit&&cles(x.name)==cles(dit))||(!dit&&D_.find(x=>cles(x.name)==n||c&&cles(x.name)==c));
    dos[y]=k?{nom:k.name,id:k.id,url:/^https:/.test(k.webUrl)?k.webUrl:''}:{choix:D_.map(x=>x.name)};
-   if(k&&!vus.has(k.id)){vus.add(k.id);for(const x of await DATA.fichiers(k.id)){const m=x.nom.match(/^(.*?)(?:\.(\w+))?$/);docs.push({n:m[1],x:(m[2]||'').toLowerCase(),c:genre(x.sous+' '+m[1]),d:x.d,y,url:x.url})}}}
+   if(k&&!vus.has(k.id)){vus.add(k.id);for(const x of await DATA.fichiers(k.id)){const m=x.nom.match(/^(.*?)(?:\.(\w+))?$/);docs.push({n:m[1],x:(m[2]||'').toLowerCase(),c:genre(x.sous+' '+m[1]),d:x.d,y,url:x.url,s:x.sous})}}}
   const v=E.find(x=>x.id==e.id)||e;for(const o of new Set([e,v])){o.dos=dos;o.docs=docs;o.docT='lu'}}
  catch(x){e.docT='';e.dos??={};e.docErr='Dossiers illisibles : '+x.message;e.docT='lu'}refait(e)}
 const lie=(e,y,n)=>F.filter(f=>f.e==e.id&&an4(f)==y).forEach(f=>f.dossier=y+'/'+n);
