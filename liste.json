@@ -194,6 +194,11 @@
    "type": "Note"
   },
   {
+   "nom": "DemandeFormulee",
+   "titre": "Demande reformulée pour l'équipe",
+   "type": "Note"
+  },
+  {
    "nom": "Thematiques",
    "titre": "Thématiques",
    "type": "Note"
