@@ -43,7 +43,7 @@
     }
     sessionStorage.removeItem('fac-relogin');
     S.app = app; S.compte = compte;
-    S.moi = await appel(GR + '/me?$select=displayName,givenName,mail,businessPhones').catch(() => ({ displayName: compte.name }));
+    S.moi = await appel(GR + '/me?$select=displayName,givenName,surname,mail,businessPhones').catch(() => ({ displayName: compte.name }));
   }
 
   // ---------- champs ----------
