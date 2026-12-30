@@ -224,9 +224,9 @@
   // ---------- dossiers SharePoint : <dossiers>/<année>/<équipe> ----------
   const enfants = async u => { const L = []; while (u) { const j = await appel(u); L.push(...j.value); u = j['@odata.nextLink'] } return L };
   async function annee(y) { try { return (await enfants(parChemin(C.dossiers + '/' + y) + '/children?$top=200&$select=id,name,folder,webUrl')).filter(x => x.folder) } catch (e) { if (e.status === 404) return []; throw e } }
-  async function fichiers(id, prof = 0, sous = '') {
-    const L = await enfants(GR + '/drives/' + C.driveId + '/items/' + id + '/children?$top=200&$select=id,name,folder,file,webUrl,lastModifiedDateTime'), out = L.filter(x => x.file).map(x => ({ nom: x.name, url: /^https:\/\//.test(x.webUrl) ? x.webUrl : '', d: jour(x.lastModifiedDateTime), sous }));
-    if (prof < 2) for (const x of L.filter(x => x.folder && x.folder.childCount)) out.push(...await fichiers(x.id, prof + 1, x.name));
+  async function fichiers(id, prof = 0, sous = '', chemin = '') {
+    const L = await enfants(GR + '/drives/' + C.driveId + '/items/' + id + '/children?$top=200&$select=id,name,folder,file,size,webUrl,lastModifiedDateTime'), out = L.filter(x => x.file).map(x => ({ nom: x.name, url: /^https:\/\//.test(x.webUrl) ? x.webUrl : '', d: jour(x.lastModifiedDateTime), sous, chemin, taille: x.size || 0 }));
+    if (prof < 2) for (const x of L.filter(x => x.folder && x.folder.childCount)) out.push(...await fichiers(x.id, prof + 1, x.name, (chemin ? chemin + '/' : '') + x.name));
     return out;
   }
   const nomDossier = n => n.replace(/["*:<>?/\\|#%]/g, ' ').replace(/\s+/g, ' ').replace(/^[ .~]+|[ .]+$/g, '').slice(0, 100);
