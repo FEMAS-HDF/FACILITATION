@@ -14,7 +14,7 @@ Pas d'outil de fabrication : les fichiers du dépôt sont ceux que le navigateur
 | `css/appli.css`, `css/telephone.css` | mise en forme ; adaptation au téléphone et au tactile |
 | `js/config.js` | réglages : adresses des listes et des dossiers |
 | `js/donnees.js` | connexion Microsoft, lecture et écriture SharePoint |
-| `js/carte-contours.js` | contours des départements et des arrondissements, pour dessiner la carte |
+| `js/carte-contours.js` | contours des départements, pour dessiner la carte |
 | `js/outils.js` | petits outils partagés : recherche dans la page, dates, textes, date du jour |
 | `js/demandes.js` | listes de choix, équipes et demandes, filtres, alertes, choses à faire, carte d'une demande |
 | `js/bilan.js` | bilan avec l'équipe : état, et règle des trois mois après le plan d'action |

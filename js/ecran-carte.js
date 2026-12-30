@@ -69,8 +69,6 @@ function dessineFiltres() {
   $('#strip').hidden = ecran == 'fiche' || ecran == 'indic';
 }
 
-/* Carte : focus sur le territoire de l'équipe */
-
 // Longitude et latitude vers un point du dessin
 const positionCarte = e => (e.X != null ? [e.X, e.Y] : [(e.lon - 1.36) * 0.64279 * 190, (51.12 - e.lat) * 190]);
 const CADRE_REGION = [-8, -8, LARGEUR_CARTE + 16, HAUTEUR_CARTE + 16];
@@ -86,7 +84,7 @@ function ecranCarte() {
     ><div class="L" id="mL"></div
     ><div class="M"
       ><svg class="r" id="svg" role="group" aria-label="Carte des équipes">
-        ${DEPARTEMENTS.map(x => `<path class="dp" data-dep="${x[0]}" d="${x[4]}" />`).join('')}${ARRONDISSEMENTS.map((x, i) => `<path class="ar" id="ar${i}" d="${x[2]}" />`).join('')}
+        ${DEPARTEMENTS.map(x => `<path class="dp" data-dep="${x[0]}" d="${x[4]}" />`).join('')}
         <g id="dls">${DEPARTEMENTS.map(x => `<path class="dl" d="${x[4]}" />`).join('')}</g>
         <g id="lbs" aria-hidden="true"></g>
         <g id="dn">${DEPARTEMENTS.map(x => `<text class="dn" x="${x[2]}" y="${x[3]}">${x[1]}</text>`).join('')}</g>
@@ -288,25 +286,8 @@ function deplaceCarte(to) {
   };
   animationCarte = requestAnimationFrame(step);
 }
-function cadreTerritoire(x, y, st, go) {
-  const S = $('#svg'),
-    p = S.createSVGPoint();
-  p.x = x;
-  p.y = y;
-  const i = ARRONDISSEMENTS.findIndex((_, i) => $('#ar' + i).isPointInFill(p));
-  $$('.ar.on').forEach(a => a.classList.remove('on'));
-  if (i < 0) {
-    go([x - 105, y - 105, 210, 210]);
-    return '';
-  }
-  const a = $('#ar' + i);
-  a.classList.add('on');
-  a.setAttribute('style', st);
-  const b = a.getBBox(),
-    w = Math.max(b.width, b.height, 95) * 2;
-  go([b.x + b.width / 2 - w / 2, b.y + b.height / 2 - w / 2, w, w]);
-  return ARRONDISSEMENTS[i][1];
-}
+// Cadre les alentours d'un point de la carte
+const cadreAlentours = (x, y, deplace) => deplace([x - 95, y - 95, 190, 190]);
 let departementOuvert = null;
 const boutonRegion = () =>
   `<button class="bk" data-home
@@ -346,12 +327,12 @@ function cadreMsp(i) {
   $$('#mR .it').forEach(x => x.classList.remove('on'));
   $(`.mp[data-m="${i}"]`)?.classList.add('on');
   S.classList.add('zoom');
-  const sec = cadreTerritoire(m.x, m.y, '--c:var(--ac)', deplaceCarte),
-    t = equipes.find(e => e.finess.replace(/ /g, '') == m.f);
+  cadreAlentours(m.x, m.y, deplaceCarte);
+  const t = equipes.find(e => e.finess.replace(/ /g, '') == m.f);
   $('#mL').innerHTML =
     boutonRegion() +
     `<h2>${echappe(m.n)}</h2
-      ><p class="mute" style="margin:3px 0 12px">${echappe(m.c)} (${m.d})${sec ? ', secteur ' + echappe(sec) : ''}</p
+      ><p class="mute" style="margin:3px 0 12px">${echappe(m.c)} (${m.d})</p
       ><div class="row"
         >${t ? `<button class="btn ok" data-open="${t.id}">Ouvrir la fiche</button>` : `<button class="btn go" data-solm="${i}">Tracer une sollicitation</button>`}</div
       ><dl class="fa" style="margin-top:14px"
@@ -384,16 +365,14 @@ function cadreEquipe(id, jump) {
   if (!S) return;
   const e = equipes.find(x => x.id == id),
     go = jump ? cadreCarte : deplaceCarte;
-  $$('.ar.on').forEach(x => x.classList.remove('on'));
   $$('.pin').forEach(p => p.classList.toggle('on', p.dataset.pin == id));
   $$('#mR .it').forEach(x => x.classList.toggle('on', !!e && demandes.find(f => f.id == x.dataset.it).e == id));
   S.classList.toggle('zoom', !!e);
-  let sec = '';
   if (e && e.lon) {
     const [x, y] = positionCarte(e);
-    sec = cadreTerritoire(x, y, $(`.pin[data-pin="${id}"]`)?.getAttribute('style') || '', go);
+    cadreAlentours(x, y, go);
   } else go([...CADRE_REGION]);
-  $('#mL').innerHTML = e ? boutonRegion() + panneauEquipe(e, sec) : panneauRegion();
+  $('#mL').innerHTML = e ? boutonRegion() + panneauEquipe(e) : panneauRegion();
 }
 
 // Colonne de droite : la région
@@ -420,16 +399,16 @@ function panneauRegion() {
       )}${filtres.q ? (q => `<h3 style="margin:16px 0 4px">Dans FINESS, ${pluriel(q.length, 'MSP trouvée', 'MSP trouvées')}</h3>${q.slice(0, 15).map(boutonMsp).join('')}`)(mspRegion.filter(mspCorrespond)) : ''}<p
       class="mute"
       style="margin-top:14px"
-      >Cliquez sur un département, une équipe ou une MSP pour cadrer son territoire.</p
+      >Cliquez sur un département, une équipe ou une MSP pour zoomer.</p
     >`;
 }
 const ligneInfo = (l, v) => `<dt>${l}</dt><dd>${v ? echappe(v) : '<span class="vide">À renseigner</span>'}</dd>`;
 
 // Colonne de droite : l'équipe choisie
-function panneauEquipe(e, sec) {
+function panneauEquipe(e) {
   const fs = demandes.filter(f => f.e == e.id).sort((a, b) => (a.date < b.date ? 1 : -1));
   return `<h2>${echappe(e.nom)}</h2
-    ><p class="mute" style="margin:3px 0 12px">${echappe(e.commune)} (${e.dep})${sec ? ', secteur ' + echappe(sec) : ''}</p
+    ><p class="mute" style="margin:3px 0 12px">${echappe(e.commune)} (${e.dep})</p
     ><div class="row"><button class="btn ok" data-open="${e.id}">Ouvrir la fiche</button></div>
     <dl class="fa" style="margin-top:14px"
       >${ligneInfo('Effectif', effectif(e) ? pluriel(effectif(e), 'professionnel') : '')}${ligneInfo('Sites', sitesTexte(e))}${ligneInfo('Signature ACI', dateCourte(e.aci))}${ligneInfo('Forme juridique', formesTexte(e).join(', '))}${ligneInfo('Règlement intérieur', reglementTexte(e).filter(Boolean).join(', '))}${ligneInfo('Leader', personneParFonction(e, 'leadN', /leader|^gérance|porteur/i) || e.leader)}${ligneInfo('Coordination', coordinationTexte(e))}</dl

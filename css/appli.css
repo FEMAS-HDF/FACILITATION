@@ -560,19 +560,6 @@ main {
   filter: drop-shadow(0 0 3px light-dark(transparent, rgba(165, 195, 245, 0.75)));
   pointer-events: none;
 }
-.ar {
-  fill: none;
-  stroke: light-dark(#b9bdc9, #4b515d);
-  stroke-width: 0.5;
-  vector-effect: non-scaling-stroke;
-  pointer-events: none;
-}
-.ar.on {
-  fill: color-mix(in srgb, var(--c, var(--e3)) 15%, transparent);
-  stroke: var(--c, var(--e3));
-  stroke-width: 1.1;
-  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--c, var(--e3)) 70%, transparent));
-}
 .dn {
   font:
     300 10px Outfit,
