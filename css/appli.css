@@ -3239,10 +3239,19 @@ dialog .fg .wide {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-/* Largeur fixe : le message d'enregistrement ne déplace plus les onglets */
+/* Largeur fixe, la même que dans VPS (170 px) : le message d'enregistrement ne déplace plus les onglets,
+   et le titre court laisse toute la ligne aux onglets et aux boutons */
 #logo > div {
-  width: 258px;
+  width: 170px;
   text-align: left;
+}
+#logo h1 {
+  white-space: nowrap;
+}
+#logo small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 #pipe {
   --pointe: 11px;
@@ -3290,4 +3299,49 @@ dialog .fg .wide {
 #pipe [aria-pressed='true']::after {
   inset: 2px 3px;
   background: color-mix(in srgb, var(--c) 34%, var(--pan));
+}
+
+/* Même règles que VPS pour l'en-tête et la barre de filtres : toujours sur une seule ligne sur ordinateur */
+@media (min-width: 901px) {
+  header {
+    flex-wrap: nowrap;
+  }
+  .strip {
+    flex-wrap: nowrap;
+  }
+  .net,
+  .seg {
+    flex: none;
+  }
+  .fnd {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .fnd input {
+    width: 150px;
+    min-width: 90px;
+    flex: 0 1 150px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1560px) {
+  .amb {
+    font-size: 0;
+  }
+}
+@media (min-width: 901px) and (max-width: 1400px) {
+  #anb {
+    width: 146px;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 901px) and (max-width: 1260px) {
+  #anb {
+    width: 118px;
+  }
+  .seg button {
+    padding: 0 8px;
+  }
+  #pipe button {
+    padding: 0 14px 0 13px;
+  }
 }
