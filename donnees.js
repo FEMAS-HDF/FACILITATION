@@ -50,10 +50,10 @@
   const J = [['regulation', 'JalonRegulation'], ['activation', 'JalonActivation'], ['primo', 'JalonPrimo'], ['cadrage', 'JalonCadrage'], ['plan', 'JalonPlan'], ['oeuvre', 'JalonOeuvre'], ['eval', 'JalonEvaluation'], ['cloture', 'JalonCloture'], ['projet', 'JalonProjet']];
   const DATES = new Set(['DateDemande', 'SignatureACI', 'AccordARS', 'ProchaineEcheance', ...J.map(j => j[1])]);
   const LIGNES = new Set(['Suivi', 'Echeances', 'Actions', 'Navettes', 'Contacts', 'AutresDemandes', 'Professions', 'NotesInternes']); // une information par ligne : fusion ligne à ligne
-  const EQUIPE = ['Title', 'NumEquipe', 'FINESS', 'Commune', 'Departement', 'Adresse', 'Existence', 'Sites', 'NombreSites', 'CPTS', 'AdhesionFEMAS', 'SignatureACI', 'ProjetSante', 'FormeJuridique', 'Statuts', 'ReglementInterieur', 'Professions', 'Leader', 'Coordination', 'CoordinationType', 'CoordinationTemps', 'Contacts', 'AutresDemandes'];
-  const DEMANDE = ['Code', 'DateDemande', 'Canal', 'Origine', 'Nature', 'Interlocuteur', 'Demande', 'DemandeFormulee', 'NotesInternes', 'Thematiques', 'MotifPrincipal', 'Urgence', 'Parcours', 'Etape', 'Statut', 'TypeAccompagnement', 'PhaseVie', 'Referent', 'QuiALaMain', 'AccordARS', 'SuiteDonnee', 'Solution', 'PointSituation', 'Echeances', 'ProchaineEcheance', 'Actions', 'Suivi', 'Navettes', 'Dossier', ...J.map(j => j[1])];
+  const EQUIPE = ['Title', 'NumEquipe', 'FINESS', 'Commune', 'Departement', 'Adresse', 'Existence', 'Sites', 'NombreSites', 'CPTS', 'AdhesionFEMAS', 'SignatureACI', 'ProjetSante', 'FormeJuridique', 'Statuts', 'ReglementInterieur', 'Professions', 'Leader', 'Coordination', 'CoordinationType', 'CoordinationTemps', 'Contacts', 'AutresDemandes', 'CPTSAdhesion', 'AdhesionType', 'Plexus', 'LeaderNom', 'CoordinationNom', 'CoordinationDemarrage', 'FormationPACTE', 'RevisionProjet', 'ThematiquesProjet', 'FormesJuridiques', 'FormePrecisions'];
+  const DEMANDE = ['Code', 'DateDemande', 'Canal', 'Origine', 'Nature', 'Interlocuteur', 'Demande', 'DemandeFormulee', 'NotesInternes', 'Thematiques', 'MotifPrincipal', 'Urgence', 'Parcours', 'Etape', 'Statut', 'TypeAccompagnement', 'PhaseVie', 'Referent', 'QuiALaMain', 'AccordARS', 'SuiteDonnee', 'Solution', 'PointSituation', 'Echeances', 'ProchaineEcheance', 'Actions', 'Suivi', 'Journal', 'Navettes', 'Dossier', ...J.map(j => j[1])];
   const CHAMPS = [...EQUIPE, ...DEMANDE];
-  const FACULTATIFS = ['DemandeFormulee', 'NotesInternes', 'JalonProjet']; // colonnes ajoutées après la V1 : l'appli fonctionne sans elles, mais n'enregistre pas ces champs
+  const FACULTATIFS = ['DemandeFormulee', 'NotesInternes', 'JalonProjet', 'Journal', 'CPTSAdhesion', 'AdhesionType', 'Plexus', 'LeaderNom', 'CoordinationNom', 'CoordinationDemarrage', 'FormationPACTE', 'RevisionProjet', 'ThematiquesProjet', 'FormesJuridiques', 'FormePrecisions']; // colonnes ajoutées après la V1 : l'appli fonctionne sans elles, mais n'enregistre pas ces champs
   const paris = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris' });
   const jour = v => { if (!v) return ''; const t = new Date(v); return isNaN(t) ? '' : paris.format(t) };
   const auj = () => paris.format(new Date());
@@ -95,24 +95,43 @@
   const pv = t => net(t).replace(/\s*;\s*/g, ', ');
   const CT = { un: l => { const [nom = '', pre = '', fo = '', pr = '', t = '', m = ''] = l.split(';').map(x => x.trim()); return { nom, pre, fo, pr, t, m } }, ec: c => [c.nom, c.pre, c.fo, c.pr, c.t, c.m].map(pv).join(' ; ').replace(/(\s;)+\s*$/, '').trim() };
   const AU = { un: l => { const m = /^(\d\d\/\d\d\/(?:20)?\d\d)\s*:\s*(.*?)(?: \((Demandé|En cours|Terminé|[^()]+)\))?$/.exec(l); return m ? { d: amj(m[1]), t: m[2], s: m[3] || '' } : { d: '', t: l, s: '' } }, ec: o => (o.d ? jma(o.d) + ' : ' : '') + net(o.t) + (o.s ? ' (' + net(o.s) + ')' : '') };
+  // Journal : un bloc par passage du Suivi qui a un récit, des présents ou un auteur. La première ligne du bloc reprend la ligne du Suivi, qui sert de repère.
+  // Un bloc dont la ligne n'existe plus est gardé tel quel (perdus) : aucun récit ne disparaît sans action de quelqu'un
+  const JO = {
+    blocs: t => ('\n' + String(t || '').trim()).split('\n=== ').slice(1).map(b => '=== ' + b.trim()),
+    un: b => {
+      const L = b.slice(4).split('\n'), o = { cle: L.shift().trim(), p: '', a: '', ma: '', md: '', r: '' };
+      while (L.length && L[0].trim()) {
+        const m = /^(Présents|Écrit par|Modifié par) : (.*)$/.exec(L[0]); if (!m) break; L.shift();
+        if (m[1] === 'Présents') o.p = m[2]; else if (m[1] === 'Écrit par') o.a = m[2]; else { const z = /^(.*), (\d\d\/\d\d\/\d\d)$/.exec(m[2]); o.ma = z ? z[1] : m[2]; o.md = z ? amj(z[2]) : '' }
+      }
+      o.r = L.join('\n').trim().replace(/^ ===/gm, '==='); return o;
+    },
+    ec: (cle, o) => ['=== ' + cle, o.p && 'Présents : ' + net(o.p), o.a && 'Écrit par : ' + net(o.a), o.ma && 'Modifié par : ' + net(o.ma) + (o.md ? ', ' + jma(o.md) : '')].filter(Boolean).join('\n') + (o.r ? '\n\n' + o.r.trim().replace(/^===/gm, ' ===') : ''),
+    lire: (sv, t) => { const perdus = []; for (const b of JO.blocs(t)) { const { cle, ...o } = JO.un(b), l = sv.find(x => (x.raw || SV.ec(x)) === cle && !x.r && !x.p && !x.a); l ? Object.assign(l, o) : perdus.push(b) } return perdus },
+    ecrire: (sv, perdus) => [...sv.filter(l => l.r || l.p || l.a).map(l => JO.ec(l.raw || SV.ec(l), l)), ...(perdus || [])].join('\n\n')
+  };
   const PR = { un: l => { const m = /^(\d+)\s+(.+)$/.exec(l); return m ? [m[2], +m[1]] : [l, 0] } };
 
   const ETAPES = ['', 'Accueillir', 'Diagnostiquer', 'Accompagner', 'Évaluer'], STATUTS = ['En cours', 'En attente', 'Clos', 'Sans suite'];
+  const decoupe = t => String(t || '').split(',').map(x => x.trim()).filter(Boolean);
   function versEquipe(r) {
     const num = v => Math.max(0, Math.round(+v || 0));
     return {
       id: num(r.NumEquipe), nom: r.Title, commune: r.Commune, dep: String(r.Departement).replace(/[^0-9AB]/g, ''), finess: String(r.FINESS), adr: r.Adresse, exist: r.Existence, site: r.Sites, nbs: num(r.NombreSites) || 1,
-      cpts: r.CPTS, adhesion: String(r.AdhesionFEMAS), aci: r.SignatureACI, ps: r.ProjetSante, forme: r.FormeJuridique, statuts: r.Statuts, ri: r.ReglementInterieur, leader: r.Leader, coordo: r.Coordination, coType: r.CoordinationType, coTps: r.CoordinationTemps,
+      cpts: r.CPTS, cptsA: r.CPTSAdhesion || '', adhT: r.AdhesionType || '', plexus: r.Plexus || '', leadN: r.LeaderNom || '', coorN: r.CoordinationNom || '', dem: r.CoordinationDemarrage || '', pacte: r.FormationPACTE || '', rev: String(r.RevisionProjet || '').split(', ')[0], revA: String(r.RevisionProjet || '').split(', ')[1] || '', pdsT: decoupe(r.ThematiquesProjet), fj: r.FormesJuridiques ? decoupe(r.FormesJuridiques) : null, fjP: r.FormePrecisions || '', riO: null, riD: '',
+      adhesion: String(r.AdhesionFEMAS), aci: r.SignatureACI, ps: r.ProjetSante, forme: r.FormeJuridique, statuts: r.Statuts, ri: r.ReglementInterieur, leader: r.Leader, coordo: r.Coordination, coType: r.CoordinationType, coTps: r.CoordinationTemps,
       pro: String(r.Professions).split('\n').filter(Boolean).map(PR.un), ct: lire(r.Contacts, CT.un, CT.ec), aut: lire(r.AutresDemandes, AU.un, AU.ec), docs: [], lon: 0, lat: 0
     };
   }
   function versDemande(id, r, TH) {
     const j = {}; if (r.DateDemande) j.demande = r.DateDemande; J.forEach(([k, c]) => { if (r[c]) j[k] = r[c] });
     const themes = String(r.Thematiques).split('\n').map(t => TH.indexOf(t.trim())).filter(i => i >= 0), mo = TH.indexOf(r.MotifPrincipal);
+    const sv = lire(r.Suivi, SV.un, SV.ec), perdus = JO.lire(sv, r.Journal);
     return {
       id, e: Math.round(+r.NumEquipe || 0), date: r.DateDemande, code: r.Code, canal: r.Canal, origine: r.Origine, portee: r.Nature, par: r.Interlocuteur, demande: r.Demande, form: r.DemandeFormulee || '', note: r.NotesInternes || '', themes, motif: mo < 0 ? '' : mo, urg: r.Urgence, parcours: r.Parcours || 'Complet',
       etape: Math.max(1, ETAPES.indexOf(r.Etape)), statut: STATUTS.includes(r.Statut) ? r.Statut : 'À préciser', type: r.TypeAccompagnement, phase: r.PhaseVie, ref: r.Referent, main: r.QuiALaMain || 'FEMAS', accord: r.AccordARS, suite: r.SuiteDonnee, sol: r.Solution, point: r.PointSituation,
-      ech: lire(r.Echeances, EC.un, EC.ec), act: lire(r.Actions, AC.un, AC.ec), sv: lire(r.Suivi, SV.un, SV.ec), nv: lire(r.Navettes, NV.un, NV.ec), dossier: r.Dossier, j
+      ech: lire(r.Echeances, EC.un, EC.ec), act: lire(r.Actions, AC.un, AC.ec), sv, perdus, nv: lire(r.Navettes, NV.un, NV.ec), dossier: r.Dossier, j
     };
   }
   // Équipe + demande → valeurs simples de la ligne
@@ -121,8 +140,9 @@
     const r = {
       Title: e.nom, NumEquipe: e.id, FINESS: String(e.finess || '').replace(/\s/g, ''), Commune: e.commune, Departement: e.dep, Adresse: e.adr, Existence: e.exist, Sites: e.site, NombreSites: +e.nbs || 1, CPTS: e.cpts, AdhesionFEMAS: e.adhesion, SignatureACI: e.aci, ProjetSante: e.ps, FormeJuridique: e.forme, Statuts: e.statuts, ReglementInterieur: e.ri,
       Professions: e.pro.map(p => p[1] ? p[1] + ' ' + p[0] : p[0]).join('\n'), Leader: e.leader, Coordination: e.coordo, CoordinationType: e.coType, CoordinationTemps: e.coTps, Contacts: ecrireTout(e.ct, CT.ec), AutresDemandes: ecrireTout(e.aut, AU.ec),
+      CPTSAdhesion: e.cptsA, AdhesionType: e.adhT, Plexus: e.plexus, LeaderNom: e.leadN, CoordinationNom: e.coorN, CoordinationDemarrage: e.dem, FormationPACTE: e.pacte, RevisionProjet: [e.rev, e.revA].filter(Boolean).join(', '), ThematiquesProjet: (e.pdsT || []).join(', '), FormesJuridiques: (e.fj || []).join(', '), FormePrecisions: e.fjP,
       Code: f.code, DateDemande: f.date, Canal: f.canal, Origine: f.origine, Nature: f.portee, Interlocuteur: f.par, Demande: f.demande, DemandeFormulee: f.form || '', NotesInternes: f.note || '', Thematiques: f.themes.map(i => TH[i]).join('\n'), MotifPrincipal: f.motif === '' ? '' : TH[f.motif], Urgence: f.urg, Parcours: f.parcours, Etape: ETAPES[f.etape], Statut: f.statut === 'À préciser' ? '' : f.statut, TypeAccompagnement: f.type, PhaseVie: f.phase, Referent: f.ref, QuiALaMain: f.main, AccordARS: f.accord, SuiteDonnee: f.suite, Solution: f.sol, PointSituation: f.point,
-      Echeances: ecrireTout(up, EC.ec), ProchaineEcheance: pro, Actions: ecrireTout(f.act, AC.ec), Suivi: ecrireTout(f.sv, SV.ec), Navettes: ecrireTout(f.nv, NV.ec), Dossier: f.dossier
+      Echeances: ecrireTout(up, EC.ec), ProchaineEcheance: pro, Actions: ecrireTout(f.act, AC.ec), Suivi: ecrireTout(f.sv, SV.ec), Journal: JO.ecrire(f.sv, f.perdus), Navettes: ecrireTout(f.nv, NV.ec), Dossier: f.dossier
     };
     J.forEach(([k, c]) => { r[c] = f.j[k] || '' });
     for (const k of CHAMPS) if (r[k] == null) r[k] = ''; else if (typeof r[k] === 'string') r[k] = r[k].trim();
@@ -164,6 +184,11 @@
     });
     return out.join('\n');
   }
+  // Journal : même fusion, passage par passage. Si deux personnes ont repris le même passage, les deux versions sont gardées
+  function fusionJ(base, moi, eux) {
+    const B = JO.blocs(base), M = JO.blocs(moi), X = JO.blocs(eux), out = M.filter(b => X.includes(b) || !B.includes(b));
+    return [...out, ...X.filter(b => !B.includes(b) && !out.includes(b))].join('\n\n');
+  }
   // Écrit les seuls champs modifiés, sur la ligne relue juste avant. Rend la ligne enregistrée et les champs en conflit (valeur d'ailleurs gardée)
   async function modifier(id, base, moi) {
     for (let essai = 0; ; essai++) {
@@ -172,6 +197,7 @@
         if (moi[k] === base[k]) continue;
         if (eux.r[k] === base[k]) chg[k] = moi[k];
         else if (eux.r[k] === moi[k]) continue;
+        else if (k === 'Journal') chg[k] = fusionJ(String(base[k]), String(moi[k]), String(eux.r[k]));
         else if (LIGNES.has(k)) chg[k] = fusion(String(base[k]), String(moi[k]), String(eux.r[k]), k === 'Suivi');
         else if (k !== 'ProchaineEcheance') conflits.push(k);
       }

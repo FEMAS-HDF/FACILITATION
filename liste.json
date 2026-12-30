@@ -415,6 +415,66 @@
    "nom": "JalonProjet",
    "titre": "Projet de santé actualisé le",
    "type": "DateTime"
+  },
+  {
+   "nom": "CPTSAdhesion",
+   "titre": "Adhésion à la CPTS",
+   "type": "Text"
+  },
+  {
+   "nom": "AdhesionType",
+   "titre": "Type d'adhésion FEMAS",
+   "type": "Text"
+  },
+  {
+   "nom": "Plexus",
+   "titre": "Usage de Plexus",
+   "type": "Text"
+  },
+  {
+   "nom": "LeaderNom",
+   "titre": "Leader, nom",
+   "type": "Text"
+  },
+  {
+   "nom": "CoordinationNom",
+   "titre": "Coordination, nom",
+   "type": "Text"
+  },
+  {
+   "nom": "CoordinationDemarrage",
+   "titre": "Coordination de démarrage",
+   "type": "Text"
+  },
+  {
+   "nom": "FormationPACTE",
+   "titre": "Formation PACTE",
+   "type": "Text"
+  },
+  {
+   "nom": "RevisionProjet",
+   "titre": "Révision du projet de santé",
+   "type": "Text"
+  },
+  {
+   "nom": "ThematiquesProjet",
+   "titre": "Thématiques du projet de santé",
+   "type": "Text"
+  },
+  {
+   "nom": "FormesJuridiques",
+   "titre": "Formes juridiques identifiées",
+   "type": "Text"
+  },
+  {
+   "nom": "FormePrecisions",
+   "titre": "Forme juridique, précisions",
+   "type": "Text"
+  },
+  {
+   "nom": "Journal",
+   "titre": "Journal (récit, interne)",
+   "type": "Note"
   }
  ]
 }
