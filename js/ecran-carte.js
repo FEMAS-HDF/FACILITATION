@@ -2,6 +2,18 @@
 
 let menuAnneesOuvert = false;
 
+// Remet les filtres de départ : dossiers en cours, toutes les années
+function effaceFiltres() {
+  filtres = {
+    et: 0,
+    st: 'En cours',
+    q: '',
+    y: []
+  };
+  $('#q').value = '';
+  filtresTableau = {};
+}
+
 // Bandeau : étapes, statuts, année, recherche
 function dessineFiltres() {
   const b = demandesFiltrees();

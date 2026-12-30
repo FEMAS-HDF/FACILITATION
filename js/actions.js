@@ -24,15 +24,12 @@ document.addEventListener('click', ev => {
     return dessineFiltres();
   }
   if (b.id == 'raz') {
-    filtres = {
-      et: 0,
-      st: 'En cours',
-      q: '',
-      y: []
-    };
-    $('#q').value = '';
-    filtresTableau = {};
+    effaceFiltres();
     return affiche();
+  }
+  if (b.id == 'maison') {
+    effaceFiltres();
+    return accueil();
   }
   if (b.id == 'colb') {
     choixColonnesOuvert = !choixColonnesOuvert;

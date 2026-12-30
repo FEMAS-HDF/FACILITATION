@@ -278,3 +278,24 @@
     max-width: none;
   }
 }
+
+/* À l'essai : bouton maison et étapes en jalons */
+@media (max-width: 700px) {
+  .essai #logo > div {
+    width: auto;
+  }
+  .essai #maison {
+    width: 38px;
+    height: 38px;
+  }
+  .essai #pipe {
+    --pointe: 8px;
+    gap: 0;
+  }
+  .essai #pipe button,
+  .essai #pipe button:first-child {
+    margin-left: 0;
+    padding: 4px 9px 4px 10px;
+    font-size: 10.5px;
+  }
+}

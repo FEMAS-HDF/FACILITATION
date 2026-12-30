@@ -3238,3 +3238,94 @@ dialog .fg .wide {
   font-size: 11.5px;
   font-weight: 400;
 }
+
+/* À l'essai dans la démonstration : bouton maison à la place de « Retour », étapes en jalons, comme dans VPS.
+   Une fois validé : retirer « .essai », le bouton #back et la classe posée dans demarrage.js */
+#maison {
+  display: none;
+}
+.essai #back {
+  display: none !important;
+}
+.essai #maison {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--metal);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 2px 6px rgba(0, 0, 0, 0.18);
+}
+.essai #maison:hover {
+  border-color: #ffc531;
+  box-shadow:
+    0 0 0 1px #ffc531,
+    0 0 12px color-mix(in srgb, #ffc531 50%, transparent);
+}
+.essai #maison svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Largeur fixe : le message d'enregistrement ne déplace plus les onglets */
+.essai #logo > div {
+  width: 258px;
+  text-align: left;
+}
+.essai #pipe {
+  --pointe: 11px;
+  gap: 0;
+}
+.essai #pipe button {
+  position: relative;
+  isolation: isolate;
+  margin-left: -1px;
+  padding: 0 18px 0 16px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.essai #pipe button:first-child {
+  margin-left: 0;
+  padding-left: 6px;
+}
+/* Le contour, puis le fond, découpés en jalon */
+.essai #pipe button::before,
+.essai #pipe button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: color-mix(in srgb, var(--c) 60%, var(--line));
+  clip-path: polygon(0 0, calc(100% - var(--pointe)) 0, 100% 50%, calc(100% - var(--pointe)) 100%, 0 100%, var(--pointe) 50%);
+}
+.essai #pipe button::after {
+  inset: 1px 1.6px;
+  z-index: -1;
+  background: radial-gradient(90% 160% at 0 50%, color-mix(in srgb, var(--c) 26%, transparent), transparent 85%), var(--pan);
+}
+.essai #pipe button:first-child::before,
+.essai #pipe button:first-child::after {
+  clip-path: polygon(0 0, calc(100% - var(--pointe)) 0, 100% 50%, calc(100% - var(--pointe)) 100%, 0 100%);
+}
+.essai #pipe button:hover {
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--c) 45%, transparent));
+}
+.essai #pipe [aria-pressed='true']::before {
+  background: var(--c);
+}
+.essai #pipe [aria-pressed='true']::after {
+  inset: 2px 3px;
+  background: color-mix(in srgb, var(--c) 34%, var(--pan));
+}
