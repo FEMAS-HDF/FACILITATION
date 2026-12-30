@@ -15,3 +15,6 @@ window.FACONFIG = {
   neuf: false,                                      // nouveautés visibles dans la démonstration seulement tant que ce réglage est à false
   scopes: ['User.Read', 'Sites.ReadWrite.All']
 };
+
+// Affichage sur téléphone et tablette : suit le réglage « neuf » (démonstration seulement tant qu'il est à false).
+if (window.FACONFIG.neuf || /[?&]demo\b/.test(location.search)) addEventListener('DOMContentLoaded', () => document.body.appendChild(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'telephone.css' })));
