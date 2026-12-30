@@ -13,6 +13,8 @@ window.FACONFIG = {
   dossiers: 'PACTE/FACILITATION',                   // puis /<année>/<équipe>
   rafraichir: 300000,                               // relecture toutes les 5 minutes
   neuf: true,                                       // nouveautés du 30/12/2026 actives aussi dans la vraie appli (false : démonstration seulement)
+  claude: 'https://claude.ai/project/019f6596-0250-7486-816b-cbf760267865', // projet FACILITATION, réservé à ses membres
+  suite: false,                                     // bouton « Demander à Claude » et copie Word du journal : démonstration seulement tant que ce réglage est à false
   scopes: ['User.Read', 'Sites.ReadWrite.All']
 };
 

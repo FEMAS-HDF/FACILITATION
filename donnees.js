@@ -235,8 +235,8 @@
     const n = nomDossier(nom); if (!n) throw new Error('nom d\'équipe inutilisable pour un dossier');
     await mk(C.dossiers, String(y)); await mk(C.dossiers + '/' + y, n); return n;
   }
-  async function deposer(id, fichier) {
-    const rep = await brut(GR + '/drives/' + C.driveId + '/items/' + id + ':/' + encodeURIComponent(fichier.name) + ':/content?@microsoft.graph.conflictBehavior=rename', { method: 'PUT', headers: { 'Content-Type': 'application/octet-stream' }, body: fichier });
+  async function deposer(id, fichier, remplace) {
+    const rep = await brut(GR + '/drives/' + C.driveId + '/items/' + id + ':/' + encodeURIComponent(fichier.name) + ':/content?@microsoft.graph.conflictBehavior=' + (remplace ? 'replace' : 'rename'), { method: 'PUT', headers: { 'Content-Type': 'application/octet-stream' }, body: fichier });
     if (!rep.ok) throw new Error('dépôt de ' + fichier.name + ' refusé (code ' + rep.status + ')');
     return (await rep.json().catch(() => ({}))).name || fichier.name;
   }
