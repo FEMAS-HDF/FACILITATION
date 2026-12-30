@@ -1,4 +1,4 @@
-/* Affichage sur téléphone et tablette. Chargé par config.js, après les styles de index.html. */
+/* Affichage sur téléphone et tablette. Chargé par index.html, seulement sur petit écran ou écran tactile. */
 @media(pointer:coarse){
 .btn,.ong button,.seg button,.net button,.rad .ch label{min-height:40px}.rad .ch label{display:inline-flex;align-items:center}
 .amb button{width:36px;height:36px}
@@ -25,6 +25,8 @@ header:not(.jp header){flex-wrap:wrap;gap:0 8px;padding:6px 12px 0;min-height:0}
 main{padding:0 12px 24px}
 /* Tableau : la colonne Équipe reste en place quand on fait glisser */
 .tb2 tr>:first-child{position:sticky;left:0;z-index:1;background-color:var(--bg)}.tb2 td:first-child{min-width:0}.tb2 .eq{gap:7px}.tb2 .eq .hx{width:24px}.tb2 .eq>span{max-width:126px}.tb2 td{padding-left:9px;padding-right:9px}
+/* Carte : la liste des dossiers d'abord, puis la carte, puis les départements */
+.map .R{order:-2}.map .M{order:-1}
 /* Kanban : étapes les unes sous les autres */
 .kan{grid-template-columns:minmax(0,1fr);overflow:visible}.col{min-height:0}.col .it{height:auto;min-height:0}
 /* Dossier : boutons sur une ligne */
