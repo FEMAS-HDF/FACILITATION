@@ -130,9 +130,6 @@ async function enregistre() {
             });
             if (equipeOuverte == a) equipeOuverte = n;
             if (equipeCadree == a) equipeCadree = n;
-            historique.forEach(h => {
-              if (h.cur == a) h.cur = n;
-            });
             e.id = n;
             revoir = true;
           }
@@ -142,9 +139,6 @@ async function enregistre() {
           old = f.id;
         f.id = l.id;
         if (demandeOuverte == old) demandeOuverte = l.id;
-        historique.forEach(h => {
-          if (h.dem == old) h.dem = l.id;
-        });
         if (navettes[old]) {
           navettes[l.id] = navettes[old];
           delete navettes[old];

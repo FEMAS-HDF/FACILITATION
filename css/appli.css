@@ -1773,24 +1773,6 @@ dialog .rad .ch label {
   color: var(--ink);
   border-color: var(--line);
 }
-#back {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--metal);
-  padding: 3px 13px 3px 8px;
-  font:
-    400 12.5px Outfit,
-    system-ui,
-    sans-serif;
-  min-height: 32px;
-}
-#back:hover {
-  border-color: var(--e3);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--e3) 30%, transparent);
-}
 header {
   position: sticky;
   top: 0;
@@ -3239,15 +3221,8 @@ dialog .fg .wide {
   font-weight: 400;
 }
 
-/* À l'essai dans la démonstration : bouton maison à la place de « Retour », étapes en jalons, comme dans VPS.
-   Une fois validé : retirer « .essai », le bouton #back et la classe posée dans demarrage.js */
+/* Bouton maison et étapes en jalons, repris de VPS */
 #maison {
-  display: none;
-}
-.essai #back {
-  display: none !important;
-}
-.essai #maison {
   display: grid;
   place-items: center;
   flex: none;
@@ -3262,13 +3237,13 @@ dialog .fg .wide {
     inset 0 1px 0 rgba(255, 255, 255, 0.5),
     0 2px 6px rgba(0, 0, 0, 0.18);
 }
-.essai #maison:hover {
+#maison:hover {
   border-color: #ffc531;
   box-shadow:
     0 0 0 1px #ffc531,
     0 0 12px color-mix(in srgb, #ffc531 50%, transparent);
 }
-.essai #maison svg {
+#maison svg {
   width: 20px;
   height: 20px;
   fill: none;
@@ -3278,15 +3253,15 @@ dialog .fg .wide {
   stroke-linejoin: round;
 }
 /* Largeur fixe : le message d'enregistrement ne déplace plus les onglets */
-.essai #logo > div {
+#logo > div {
   width: 258px;
   text-align: left;
 }
-.essai #pipe {
+#pipe {
   --pointe: 11px;
   gap: 0;
 }
-.essai #pipe button {
+#pipe button {
   position: relative;
   isolation: isolate;
   margin-left: -1px;
@@ -3296,13 +3271,13 @@ dialog .fg .wide {
   background: none;
   box-shadow: none;
 }
-.essai #pipe button:first-child {
+#pipe button:first-child {
   margin-left: 0;
   padding-left: 6px;
 }
 /* Le contour, puis le fond, découpés en jalon */
-.essai #pipe button::before,
-.essai #pipe button::after {
+#pipe button::before,
+#pipe button::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -3310,22 +3285,22 @@ dialog .fg .wide {
   background: color-mix(in srgb, var(--c) 60%, var(--line));
   clip-path: polygon(0 0, calc(100% - var(--pointe)) 0, 100% 50%, calc(100% - var(--pointe)) 100%, 0 100%, var(--pointe) 50%);
 }
-.essai #pipe button::after {
+#pipe button::after {
   inset: 1px 1.6px;
   z-index: -1;
   background: radial-gradient(90% 160% at 0 50%, color-mix(in srgb, var(--c) 26%, transparent), transparent 85%), var(--pan);
 }
-.essai #pipe button:first-child::before,
-.essai #pipe button:first-child::after {
+#pipe button:first-child::before,
+#pipe button:first-child::after {
   clip-path: polygon(0 0, calc(100% - var(--pointe)) 0, 100% 50%, calc(100% - var(--pointe)) 100%, 0 100%);
 }
-.essai #pipe button:hover {
+#pipe button:hover {
   filter: drop-shadow(0 0 5px color-mix(in srgb, var(--c) 45%, transparent));
 }
-.essai #pipe [aria-pressed='true']::before {
+#pipe [aria-pressed='true']::before {
   background: var(--c);
 }
-.essai #pipe [aria-pressed='true']::after {
+#pipe [aria-pressed='true']::after {
   inset: 2px 3px;
   background: color-mix(in srgb, var(--c) 34%, var(--pan));
 }

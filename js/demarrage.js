@@ -14,8 +14,6 @@ document.addEventListener('visibilitychange', () => {
   majAmbiance();
   const B = [...$$('header button'), $('#q'), $('#anb')];
   B.forEach(b => (b.disabled = !b.closest('.amb')));
-  // À l'essai dans la démonstration : bouton maison et étapes en jalons (voir la fin de appli.css)
-  document.documentElement.classList.toggle('essai', estDemo());
   $('#strip').hidden = true;
   try {
     const ouvert = Promise.all(['msp.json', 'communes.json'].map(u => fetch(u).then(r => r.json())));

@@ -1,31 +1,8 @@
-// Affichage de l'écran en cours, retour, messages, copie, ambiance claire ou sombre
+// Affichage de l'écran en cours, messages, copie, ambiance claire ou sombre
 
-let historique = [];
-
-// Mémorise l'écran quitté, pour le bouton Retour
-const retientEcran = () => {
-  historique.push({
-    V: ecran,
-    cur: equipeOuverte,
-    dem: demandeOuverte,
-    nt: onglet,
-    foc: equipeCadree,
-    p: scrollY
-  });
-  if (historique.length > 40) historique.shift();
-};
-const revientEnArriere = () => {
-  if (carteCadree()) return mspChoisie != null && departementOuvert ? montreDepartement(departementOuvert) : cadreEquipe(null);
-  const z = historique.pop();
-  if (!z) {
-    ecran = 'carte';
-    equipeCadree = null;
-    return affiche();
-  }
-  ({ V: ecran, cur: equipeOuverte, dem: demandeOuverte, nt: onglet, foc: equipeCadree } = z);
-  affiche();
-  scrollTo(0, z.p);
-};
+// Touche Échap sur la carte : ferme la MSP, puis le département ou l'équipe
+const sortDuZoom = () =>
+  mspChoisie != null && departementOuvert ? montreDepartement(departementOuvert) : cadreEquipe(null);
 
 // Dessine l'écran en cours
 function affiche() {
@@ -45,12 +22,10 @@ function affiche() {
     cadreCarte(CADRE_REGION);
     cadreEquipe(demandesAffichees().some(f => f.e == equipeCadree) ? equipeCadree : null, 1);
   }
-  majBoutonRetour();
 }
 
 // Ouvre une équipe, sur une demande et un onglet
 function ouvreDossier(e, f, t) {
-  retientEcran();
   passageModifie = null;
   ecran = 'fiche';
   equipeOuverte = +e;

@@ -30,12 +30,18 @@ Pas d'outil de fabrication : les fichiers du dépôt sont ceux que le navigateur
 | `js/ecran-carte.js` | écran Carte |
 | `js/ecran-tableau.js` | écrans Tableau et Kanban |
 | `js/ecran-indicateurs.js` | écran Indicateurs |
-| `js/interface.js` | affichage de l'écran en cours, retour, messages, copie, ambiance claire ou sombre |
+| `js/interface.js` | affichage de l'écran en cours, messages, copie, ambiance claire ou sombre |
 | `js/formulaires.js` | fenêtres de saisie |
 | `js/actions.js` | clics, saisies, clavier et glisser-déposer |
 | `js/enregistrement.js` | lecture et enregistrement dans la liste SharePoint |
 | `js/referents.js` | référents FEMAS : choix et affichage |
 | `js/demarrage.js` | lancement de l'appli et relecture régulière |
+
+## Navigation et tailles d'écran
+- **Bouton maison** (comme dans VPS) : toute la région, filtres remis au départ. Le logo ramène aussi à la carte, sans toucher aux filtres. Il n'y a pas de bouton Retour ; la touche Échap referme un zoom de la carte.
+- **Étapes** : quatre jalons détachés, à la couleur de l'étape ; un clic filtre. Le haut de page ne se déplace jamais d'un écran à l'autre.
+- **Ordinateur** : `css/appli.css`. **Tablette** (701 à 1 000 px) et **téléphone** (jusqu'à 700 px) : `css/telephone.css`, chargé seulement sur petit écran ou écran tactile.
+- Toute modification d'affichage se vérifie de 360 à 1 920 px, en clair et en sombre.
 
 ## Lexique
 Noms courts des informations, dans `equipes` (notée `e`) et `demandes` (notée `f`) :

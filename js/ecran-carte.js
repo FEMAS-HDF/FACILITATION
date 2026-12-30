@@ -313,10 +313,6 @@ const boutonRegion = () =>
     ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg>Toute la région</button
   >`;
 const carteCadree = () => ecran == 'carte' && !!$('#svg')?.classList.contains('zoom');
-const majBoutonRetour = () => {
-  $('#back').hidden = !(historique.length || ecran != 'carte' || carteCadree());
-};
-
 // Zoom sur un département
 function montreDepartement(k) {
   cadreEquipe(null);
@@ -326,13 +322,11 @@ function montreDepartement(k) {
   cancelAnimationFrame(animationCarte);
   deplaceCarte([p.x - m, p.y - m, p.width + 2 * m, p.height + 2 * m]);
   $('#svg').classList.add('zoom');
-  majBoutonRetour();
   panneauDepartement(k);
 }
 function accueil() {
   filtres.q = $('#q').value = '';
   equipeCadree = null;
-  historique = [];
   if (ecran == 'carte' && $('#svg') && !fenetre.open) {
     affiche();
   } else {
@@ -352,7 +346,6 @@ function cadreMsp(i) {
   $$('#mR .it').forEach(x => x.classList.remove('on'));
   $(`.mp[data-m="${i}"]`)?.classList.add('on');
   S.classList.add('zoom');
-  majBoutonRetour();
   const sec = cadreTerritoire(m.x, m.y, '--c:var(--ac)', deplaceCarte),
     t = equipes.find(e => e.finess.replace(/ /g, '') == m.f);
   $('#mL').innerHTML =
@@ -395,7 +388,6 @@ function cadreEquipe(id, jump) {
   $$('.pin').forEach(p => p.classList.toggle('on', p.dataset.pin == id));
   $$('#mR .it').forEach(x => x.classList.toggle('on', !!e && demandes.find(f => f.id == x.dataset.it).e == id));
   S.classList.toggle('zoom', !!e);
-  majBoutonRetour();
   let sec = '';
   if (e && e.lon) {
     const [x, y] = positionCarte(e);

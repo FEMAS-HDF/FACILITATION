@@ -56,19 +56,6 @@
   #snap:not(.al) {
     display: none;
   }
-  #back:not([hidden]) {
-    font-size: 0;
-    gap: 0;
-    padding: 0;
-    width: 38px;
-    min-height: 38px;
-    justify-content: center;
-    display: inline-flex;
-    align-items: center;
-  }
-  #back .ic {
-    margin: 0;
-  }
   .amb {
     font-size: 0;
     gap: 0;
@@ -91,7 +78,7 @@
     min-height: 40px;
     padding: 0 6px;
   }
-  /* Filtres : étapes en quatre cases, statuts sur une ligne, année et recherche côte à côte */
+  /* Filtres : étapes en quatre jalons, statuts sur une ligne, année et recherche côte à côte */
   .strip {
     padding: 8px 12px;
     gap: 8px;
@@ -279,21 +266,54 @@
   }
 }
 
-/* À l'essai : bouton maison et étapes en jalons */
+/* Tablette : la recherche occupe la place restante ; « Effacer les filtres » n'en prend que s'il sert */
+@media (min-width: 701px) and (max-width: 1000px) {
+  .strip .fnd {
+    flex: 1 1 260px;
+    width: auto;
+    margin-left: 0;
+  }
+  .strip .fnd input {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+  .strip .raz.off {
+    display: none;
+  }
+}
+/* Téléphone : les statuts passent sur deux lignes au lieu d'être coupés */
 @media (max-width: 700px) {
-  .essai #logo > div {
+  #ex {
+    flex-wrap: wrap;
+    gap: 1px;
+    background: var(--line);
+  }
+  #ex button {
+    flex: 1 1 100px;
+    background: var(--pan);
+    border: 0;
+  }
+  #ex [aria-pressed="true"] {
+    background: var(--ac);
+  }
+}
+
+/* Bouton maison et étapes en jalons */
+@media (max-width: 700px) {
+  #logo > div {
     width: auto;
   }
-  .essai #maison {
+  #maison {
     width: 38px;
     height: 38px;
   }
-  .essai #pipe {
+  #pipe {
     --pointe: 8px;
     gap: 0;
   }
-  .essai #pipe button,
-  .essai #pipe button:first-child {
+  #pipe button,
+  #pipe button:first-child {
     margin-left: 0;
     padding: 4px 9px 4px 10px;
     font-size: 10.5px;

@@ -12,10 +12,8 @@ document.addEventListener('click', ev => {
     $('#toast').hidden = true;
     return;
   }
-  if (b.id == 'back') return revientEnArriere();
   if (b.id == 'logo') return accueil();
   if (x.v) {
-    if (x.v != ecran) retientEcran();
     ecran = x.v;
     return affiche();
   }
@@ -387,7 +385,7 @@ document.addEventListener('dblclick', ev => {
   if (b) ouvreDossier(b.dataset.pin || demandes.find(f => f.id == b.dataset.it).e, b.dataset.it);
 });
 document.addEventListener('keydown', ev => {
-  if (ev.key == 'Escape' && !fenetre.open && carteCadree()) return revientEnArriere();
+  if (ev.key == 'Escape' && !fenetre.open && carteCadree()) return sortDuZoom();
   if ((ev.key == 'Enter' || ev.key == ' ') && ev.target.matches('.pin,tr[data-e]')) {
     ev.preventDefault();
     ev.target.matches('.pin') ? cadreEquipe(+ev.target.dataset.pin) : ouvreDossier(ev.target.dataset.e, ev.target.dataset.f);
