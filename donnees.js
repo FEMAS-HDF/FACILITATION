@@ -140,6 +140,11 @@
     const ref = cols.find(c => c.name === 'Referent');
     return { referents: (ref.choice && ref.choice.choices) || [] };
   }
+  // Noms et adresses des comptes FEMAS du site : aucun n'est écrit dans ce dépôt
+  async function annuaire() {
+    const j = await appel(GR + '/sites/' + C.siteId + '/lists/' + C.annuaire + '/items?$expand=fields($select=EMail,FirstName,LastName)&$top=500');
+    return j.value.filter(i => !C.horsReferents.includes(+i.id) && i.fields && i.fields.LastName && /@femas-hdf\.fr$/i.test(i.fields.EMail || '')).map(i => ({ pre: i.fields.FirstName || '', nom: i.fields.LastName, mail: i.fields.EMail.toLowerCase() }));
+  }
   async function lireLignes() {
     const L = []; let u = LISTE() + '/items?$expand=fields&$top=500';
     while (u) { const j = await appel(u); j.value.forEach(it => L.push(ligne(it))); u = j['@odata.nextLink'] }
@@ -197,5 +202,5 @@
     if (!rep.ok) throw new Error('dépôt de ' + fichier.name + ' refusé (code ' + rep.status + ')');
   }
 
-  window.FACDATA = { get demo() { return S.demo }, get moi() { return S.moi || {} }, get compte() { return S.compte && S.compte.username }, connexion, verifier, lireLignes, creer, modifier, versEquipe, versDemande, versLigne, CHAMPS, EQUIPE, auj, annee, fichiers, creerDossier, deposer, nomDossier, _test: { fusion, simple } };
+  window.FACDATA = { get demo() { return S.demo }, get moi() { return S.moi || {} }, get compte() { return S.compte && S.compte.username }, connexion, verifier, annuaire, lireLignes, creer, modifier, versEquipe, versDemande, versLigne, CHAMPS, EQUIPE, auj, annee, fichiers, creerDossier, deposer, nomDossier, _test: { fusion, simple } };
 })();

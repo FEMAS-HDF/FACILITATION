@@ -7,6 +7,8 @@ window.FACONFIG = {
   siteId: 'femashdf.sharepoint.com,f1b9f760-81d6-4a8d-acb7-d215460e0901,f44c56ed-0ade-452f-9692-3d9216aa2204', // site CPOMOS
   liste: 'Suivi facilitations',                     // liste SharePoint, une ligne par demande
   driveId: 'b!YPe58daBjUqst9IVRg4JAe1WTPTeCi9FlpI9khaqIgQShjkazWshQaffxVQjrt5Z', // bibliothèque Documents de CPOMOS
+  annuaire: '5d61490e-5ef4-4d83-854c-5dc5ea3d7b73', // liste des comptes du site : noms et adresses des référents, lus à la connexion
+  horsReferents: [51, 56],                          // comptes de l'annuaire qui ne sont jamais référents (numéros dans cette liste)
   dossiers: 'PACTE/FACILITATION',                   // puis /<année>/<équipe>
   rafraichir: 300000,                               // relecture toutes les 5 minutes
   scopes: ['User.Read', 'Sites.ReadWrite.All']

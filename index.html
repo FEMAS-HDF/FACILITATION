@@ -128,10 +128,10 @@ dialog{width:min(430px,94vw)}dialog.wide{width:min(720px,94vw)}dialog .fg{grid-t
 .id h3.st{border:0;padding:0}.hd h3.st{font-size:11.5px;font-weight:400}
 </style>
 <dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
-<script>window.BUILD='20261230100812';</script>
+<script>window.BUILD='20261230102607';</script>
 <script src="lib/msal-browser.min.js"></script>
-<script src="config.js?v=20261230100812"></script>
-<script src="donnees.js?v=20261230100812"></script>
+<script src="config.js?v=20261230102607"></script>
+<script src="donnees.js?v=20261230102607"></script>
 <script>
 {
 const DATA=window.FACDATA;
@@ -345,7 +345,7 @@ function navB(e,f){const o=navO(f),C='#15202D',CC=['','#A86F1A','#2C7A74','#2468
  ech:part(prev?'Échanges depuis notre envoi du '+fr(prev):'Échanges réalisés',W('ech',[[null,dl(done_.map(l=>[l.d,esc(new RegExp('^'+l.k,'i').test(l.t)?l.t:l.k+' : '+l.t)]))]])),
  doc:part('Documents remis',W('doc',[[null,dl(dd.map(x=>[x.d,esc(x.n)]))]])),
  ret:o.m=='Clôture'?part('Votre regard sur l\'accompagnement',W('ret',[['Ce qui a été utile','<br><br><br>'],['Ce qui aurait pu être mieux','<br><br><br>']]),1):o.m=='Étape'?part('À confirmer ou à compléter',W('ret',[['Pièces utiles',liste()],['Vos corrections','<br><br><br>']]),1):part('Compléments et pièces à nous transmettre',W('ret',[['Pièces utiles',liste()],['Vos compléments','<br><br>']]),1),
- ref:part('Votre référent FEMAS',W('ref',[[null,contact(f)]]))}}
+ ref:part(String(f.ref||'').includes(',')?'Vos référents FEMAS':'Votre référent FEMAS',W('ref',[[null,contact(f)]]))}}
 function navH(e,f){const o=navO(f),C='#15202D',CC=['','#A86F1A','#2C7A74','#2468A2','#3B4868'],BG=['','#FAF5EC','#EEF5F4','#EEF4F9','#F0F2F6'],BD=['','#D9C096','#A3C7C3','#A4C1DA','#B3BCCD'],k0=etN(f,o.m),A=CC[k0],FS='font-size:9.5pt;line-height:1.35;';return `<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;max-width:738px;font-family:Calibri,Arial,sans-serif;color:${C}"><tr><td style="padding:0;font-family:Calibri,Arial,sans-serif">
  <div class="hd0" style="--c:${A}"><table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:separate;border-radius:5px;border:1px solid ${A};background-color:${BG[k0]};background-image:radial-gradient(65% 210% at 0 40%,${A}70 0%,${A}2B 48%,${A}00 85%),radial-gradient(45% 200% at 100% 50%,#8FA6BD59 0%,#8FA6BD00 80%);color:${C};${FS}"><tr><td valign="middle" style="padding:8px 13px;color:${C}"><span style="font-size:14pt;line-height:1.25">${esc(e.nom)}</span><br>${esc(e.commune)} (${e.dep})${e.finess?', FINESS '+esc(e.finess):''}</td><td align="right" valign="middle" style="padding:8px 13px;color:${C}"><span style="font-size:10.5pt;color:${C}"><b>Facilitation, ${o.m=='Clôture'?'bilan et clôture':nomM(f,o.m)}</b></span><br>${fr(NOW)}${f.code?', début '+esc(f.code):''}</td></tr></table></div><div style="font-size:5pt;line-height:8px">&nbsp;</div>
  ${(b=>[...SM[o.m].slice(0,-2),...ordS(o.m).slice(SM[o.m].length),...SM[o.m].slice(-2)].map(k=>b[k]||'').join('\n'))(navB(e,f))}</td></tr></table>`}
@@ -435,7 +435,10 @@ const majRef=(w,l,libre)=>{const id=w.dataset.rf;w.lastElementChild.innerHTML=co
 document.addEventListener('change',ev=>{const t=ev.target,w=t.closest?.('.rfw');if(!w||t.tagName!='SELECT'||!t.value)return;const l=prenoms($('#'+w.dataset.rf).value);t.value==AUTRE?majRef(w,l,1):majRef(w,[...l,t.value])});
 document.addEventListener('input',ev=>{const t=ev.target,w=t.closest?.('.rfw');if(!w||!t.id.endsWith('-l'))return;const id=w.dataset.rf,l=[...w.querySelectorAll('[data-rx]')].map(b=>b.dataset.rx);$('#'+id).value=draft[id]=[...new Set([...l,...prenoms(t.value)])].join(', ')});
 document.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-rx]');if(!b)return;const w=b.closest('.rfw');majRef(w,prenoms($('#'+w.dataset.rf).value).filter(n=>n!=b.dataset.rx))});
-const contact=f=>{const u=DATA.moi,l=prenoms(f.ref),m=DATA.demo?'':moiRef(),moi=m&&l.includes(m),a=l.filter(n=>n!=m),et=a.length>1?a.slice(0,-1).join(', ')+' et '+a.at(-1):a[0]||'';return esc(moi?([u.givenName,u.surname].filter(Boolean).join(' ')||u.displayName)+(et?', avec '+et:''):et||'À préciser')+', FEMAS Hauts-de-France'+(moi?'<br>'+[u.mail,(u.businessPhones||[])[0]].filter(Boolean).map(esc).join(', '):DATA.demo?'<br>Mail et téléphone professionnels':'')};
+// Référents dans la fiche : NOM Prénom et adresse mail, par ordre alphabétique, sans distinction entre eux
+let ANN=[];
+const fiche_=n=>{const c=cles(n),p=ANN.filter(x=>cles(x.pre)==c),q=p.length?p:ANN.filter(x=>cles(x.pre).startsWith(c)),x=q.length==1&&q[0];if(!x)return{n,m:DATA.demo?'adresse mail professionnelle':''};const pre=cles(x.pre)==c?n:x.pre;return{n:x.nom.toUpperCase()+' '+pre,m:x.mail}};
+const contact=f=>prenoms(f.ref).map(fiche_).sort((a,b)=>a.n.localeCompare(b.n,'fr')).map(x=>`<b>${esc(x.n)}</b>${x.m?', '+esc(x.m):''}`).join('<br>')||'À préciser';
 function etat(){const n=$('#snap');n.className=erreur?'al':'';n.textContent=DATA.demo?'Démonstration, données fictives, rien n\'est enregistré':erreur?erreur:ecrit?'Enregistrement…':heure?'À jour à '+heure:''}
 const maj=()=>heure=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
 const ser=f=>DATA.versLigne(team(f),f,TH), change=f=>{const v=vu.get(f.id);if(!v)return null;const n=ser(f),k=DATA.CHAMPS.filter(c=>n[c]!==v[c]);return k.length?{n,k}:null};
@@ -487,7 +490,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&attente().
 (async()=>{try{const m=localStorage.getItem('fac-ambiance');if(m)document.documentElement.dataset.theme=m}catch{}amb();
  const B=[...$$('header button'),$('#q'),$('#fy')];B.forEach(b=>b.disabled=!b.closest('.amb'));$('#strip').hidden=true;
  try{const ouvert=Promise.all(['msp.json','communes.json'].map(u=>fetch(u).then(r=>r.json())));
-  if(!DATA.demo){await DATA.connexion();$('#main').innerHTML='<p class="attente">Lecture de la liste…</p>';const v=await DATA.verifier();if(v.referents.length)REF=v.referents}
+  if(!DATA.demo){await DATA.connexion();$('#main').innerHTML='<p class="attente">Lecture de la liste…</p>';const[v,an]=await Promise.all([DATA.verifier(),DATA.annuaire().catch(()=>[])]);ANN=an;if(v.referents.length)REF=v.referents}
   [M,COM]=await ouvert;
   if(DATA.demo){({E,F}=await fetch('demo/demo.json').then(r=>r.json()));E.forEach(e=>e.finess=e.finess.replace(/ /g,''))}else monte(await DATA.lireLignes());
   B.forEach(b=>b.disabled=false);draw();if(!DATA.demo)setInterval(relis,window.FACONFIG.rafraichir)}
