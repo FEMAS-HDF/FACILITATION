@@ -9,7 +9,9 @@ window.FACONFIG = {
   driveId: 'b!YPe58daBjUqst9IVRg4JAe1WTPTeCi9FlpI9khaqIgQShjkazWshQaffxVQjrt5Z', // bibliothèque Documents de CPOMOS
   annuaire: '5d61490e-5ef4-4d83-854c-5dc5ea3d7b73', // liste des comptes du site : noms et adresses des référents, lus à la connexion
   horsReferents: [51, 56],                          // comptes de l'annuaire qui ne sont jamais référents (numéros dans cette liste)
+  formes: '28031fab-73fe-425f-adfe-2be628417064',   // liste « Personnes formees facilitation », une ligne par année
   dossiers: 'PACTE/FACILITATION',                   // puis /<année>/<équipe>
   rafraichir: 300000,                               // relecture toutes les 5 minutes
+  neuf: false,                                      // nouveautés visibles dans la démonstration seulement tant que ce réglage est à false
   scopes: ['User.Read', 'Sites.ReadWrite.All']
 };

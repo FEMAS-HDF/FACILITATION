@@ -51,9 +51,9 @@
   const DATES = new Set(['DateDemande', 'SignatureACI', 'AccordARS', 'ProchaineEcheance', ...J.map(j => j[1])]);
   const LIGNES = new Set(['Suivi', 'Echeances', 'Actions', 'Navettes', 'Contacts', 'AutresDemandes', 'Professions', 'NotesInternes']); // une information par ligne : fusion ligne à ligne
   const EQUIPE = ['Title', 'NumEquipe', 'FINESS', 'Commune', 'Departement', 'Adresse', 'Existence', 'Sites', 'NombreSites', 'CPTS', 'AdhesionFEMAS', 'SignatureACI', 'ProjetSante', 'FormeJuridique', 'Statuts', 'ReglementInterieur', 'Professions', 'Leader', 'Coordination', 'CoordinationType', 'CoordinationTemps', 'Contacts', 'AutresDemandes', 'CPTSAdhesion', 'AdhesionType', 'Plexus', 'LeaderNom', 'CoordinationNom', 'CoordinationDemarrage', 'FormationPACTE', 'RevisionProjet', 'ThematiquesProjet', 'FormesJuridiques', 'FormePrecisions'];
-  const DEMANDE = ['Code', 'DateDemande', 'Canal', 'Origine', 'Nature', 'Interlocuteur', 'Demande', 'DemandeFormulee', 'NotesInternes', 'Thematiques', 'MotifPrincipal', 'Urgence', 'Parcours', 'Etape', 'Statut', 'TypeAccompagnement', 'PhaseVie', 'Referent', 'QuiALaMain', 'AccordARS', 'SuiteDonnee', 'Solution', 'PointSituation', 'Echeances', 'ProchaineEcheance', 'Actions', 'Suivi', 'Journal', 'Navettes', 'Dossier', ...J.map(j => j[1])];
+  const DEMANDE = ['Code', 'DateDemande', 'Canal', 'Origine', 'Nature', 'Interlocuteur', 'Demande', 'DemandeFormulee', 'NotesInternes', 'Thematiques', 'MotifPrincipal', 'Urgence', 'Parcours', 'Etape', 'Statut', 'TypeAccompagnement', 'PhaseVie', 'Referent', 'QuiALaMain', 'AccordARS', 'SuiteDonnee', 'Solution', 'PointSituation', 'Echeances', 'ProchaineEcheance', 'Actions', 'Suivi', 'Journal', 'Navettes', 'NavetteTextes', 'Dossier', ...J.map(j => j[1])];
   const CHAMPS = [...EQUIPE, ...DEMANDE];
-  const FACULTATIFS = ['DemandeFormulee', 'NotesInternes', 'JalonProjet', 'Journal', 'CPTSAdhesion', 'AdhesionType', 'Plexus', 'LeaderNom', 'CoordinationNom', 'CoordinationDemarrage', 'FormationPACTE', 'RevisionProjet', 'ThematiquesProjet', 'FormesJuridiques', 'FormePrecisions']; // colonnes ajoutées après la V1 : l'appli fonctionne sans elles, mais n'enregistre pas ces champs
+  const FACULTATIFS = ['DemandeFormulee', 'NotesInternes', 'JalonProjet', 'Journal', 'NavetteTextes', 'CPTSAdhesion', 'AdhesionType', 'Plexus', 'LeaderNom', 'CoordinationNom', 'CoordinationDemarrage', 'FormationPACTE', 'RevisionProjet', 'ThematiquesProjet', 'FormesJuridiques', 'FormePrecisions']; // colonnes ajoutées après la V1 : l'appli fonctionne sans elles, mais n'enregistre pas ces champs
   const paris = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris' });
   const jour = v => { if (!v) return ''; const t = new Date(v); return isNaN(t) ? '' : paris.format(t) };
   const auj = () => paris.format(new Date());
@@ -95,6 +95,11 @@
   const pv = t => net(t).replace(/\s*;\s*/g, ', ');
   const CT = { un: l => { const [nom = '', pre = '', fo = '', pr = '', t = '', m = ''] = l.split(';').map(x => x.trim()); return { nom, pre, fo, pr, t, m } }, ec: c => [c.nom, c.pre, c.fo, c.pr, c.t, c.m].map(pv).join(' ; ').replace(/(\s;)+\s*$/, '').trim() };
   const AU = { un: l => { const m = /^(\d\d\/\d\d\/(?:20)?\d\d)\s*:\s*(.*?)(?: \((Demandé|En cours|Terminé|[^()]+)\))?$/.exec(l); return m ? { d: amj(m[1]), t: m[2], s: m[3] || '' } : { d: '', t: l, s: '' } }, ec: o => (o.d ? jma(o.d) + ' : ' : '') + net(o.t) + (o.s ? ' (' + net(o.s) + ')' : '') };
+  // Textes de la fiche navette en préparation : un bloc par moment, lisible tel quel dans SharePoint. Effacé à l'envoi, la copie Word prend le relais
+  const NT = {
+    lire: t => { const br = { mots: {}, syn: {} }; ('\n' + String(t || '').trim()).split('\n=== ').slice(1).forEach(b => { const i = (b + '\n').indexOf('\n'), m = /^(Activation|Étape|Clôture), (texte du mail|synthèse)$/.exec(b.slice(0, i).trim()); if (m) br[m[2] === 'synthèse' ? 'syn' : 'mots'][m[1]] = b.slice(i + 1).trim().replace(/^ ===/gm, '===') }); return br },
+    ec: br => br ? ['Activation', 'Étape', 'Clôture'].flatMap(m => [['mots', 'texte du mail'], ['syn', 'synthèse']].filter(([k]) => br[k] && br[k][m] != null).map(([k, n]) => ('=== ' + m + ', ' + n + '\n' + br[k][m].trim().replace(/^===/gm, ' ===')).trim())).join('\n\n') : ''
+  };
   // Journal : un bloc par passage du Suivi qui a un récit, des présents ou un auteur. La première ligne du bloc reprend la ligne du Suivi, qui sert de repère.
   // Un bloc dont la ligne n'existe plus est gardé tel quel (perdus) : aucun récit ne disparaît sans action de quelqu'un
   const JO = {
@@ -131,7 +136,7 @@
     return {
       id, e: Math.round(+r.NumEquipe || 0), date: r.DateDemande, code: r.Code, canal: r.Canal, origine: r.Origine, portee: r.Nature, par: r.Interlocuteur, demande: r.Demande, form: r.DemandeFormulee || '', note: r.NotesInternes || '', themes, motif: mo < 0 ? '' : mo, urg: r.Urgence, parcours: r.Parcours || 'Complet',
       etape: Math.max(1, ETAPES.indexOf(r.Etape)), statut: STATUTS.includes(r.Statut) ? r.Statut : 'À préciser', type: r.TypeAccompagnement, phase: r.PhaseVie, ref: r.Referent, main: r.QuiALaMain || 'FEMAS', accord: r.AccordARS, suite: r.SuiteDonnee, sol: r.Solution, point: r.PointSituation,
-      ech: lire(r.Echeances, EC.un, EC.ec), act: lire(r.Actions, AC.un, AC.ec), sv, perdus, nv: lire(r.Navettes, NV.un, NV.ec), dossier: r.Dossier, j
+      ech: lire(r.Echeances, EC.un, EC.ec), act: lire(r.Actions, AC.un, AC.ec), sv, perdus, nv: lire(r.Navettes, NV.un, NV.ec), br: NT.lire(r.NavetteTextes), dossier: r.Dossier, j
     };
   }
   // Équipe + demande → valeurs simples de la ligne
@@ -142,7 +147,7 @@
       Professions: e.pro.map(p => p[1] ? p[1] + ' ' + p[0] : p[0]).join('\n'), Leader: e.leader, Coordination: e.coordo, CoordinationType: e.coType, CoordinationTemps: e.coTps, Contacts: ecrireTout(e.ct, CT.ec), AutresDemandes: ecrireTout(e.aut, AU.ec),
       CPTSAdhesion: e.cptsA, AdhesionType: e.adhT, Plexus: e.plexus, LeaderNom: e.leadN, CoordinationNom: e.coorN, CoordinationDemarrage: e.dem, FormationPACTE: e.pacte, RevisionProjet: [e.rev, e.revA].filter(Boolean).join(', '), ThematiquesProjet: (e.pdsT || []).join(', '), FormesJuridiques: (e.fj || []).join(', '), FormePrecisions: e.fjP,
       Code: f.code, DateDemande: f.date, Canal: f.canal, Origine: f.origine, Nature: f.portee, Interlocuteur: f.par, Demande: f.demande, DemandeFormulee: f.form || '', NotesInternes: f.note || '', Thematiques: f.themes.map(i => TH[i]).join('\n'), MotifPrincipal: f.motif === '' ? '' : TH[f.motif], Urgence: f.urg, Parcours: f.parcours, Etape: ETAPES[f.etape], Statut: f.statut === 'À préciser' ? '' : f.statut, TypeAccompagnement: f.type, PhaseVie: f.phase, Referent: f.ref, QuiALaMain: f.main, AccordARS: f.accord, SuiteDonnee: f.suite, Solution: f.sol, PointSituation: f.point,
-      Echeances: ecrireTout(up, EC.ec), ProchaineEcheance: pro, Actions: ecrireTout(f.act, AC.ec), Suivi: ecrireTout(f.sv, SV.ec), Journal: JO.ecrire(f.sv, f.perdus), Navettes: ecrireTout(f.nv, NV.ec), Dossier: f.dossier
+      Echeances: ecrireTout(up, EC.ec), ProchaineEcheance: pro, Actions: ecrireTout(f.act, AC.ec), Suivi: ecrireTout(f.sv, SV.ec), Journal: JO.ecrire(f.sv, f.perdus), Navettes: ecrireTout(f.nv, NV.ec), NavetteTextes: NT.ec(f.br), Dossier: f.dossier
     };
     J.forEach(([k, c]) => { r[c] = f.j[k] || '' });
     for (const k of CHAMPS) if (r[k] == null) r[k] = ''; else if (typeof r[k] === 'string') r[k] = r[k].trim();
@@ -189,6 +194,12 @@
     const B = JO.blocs(base), M = JO.blocs(moi), X = JO.blocs(eux), out = M.filter(b => X.includes(b) || !B.includes(b));
     return [...out, ...X.filter(b => !B.includes(b) && !out.includes(b))].join('\n\n');
   }
+  // Textes de la navette : chacun garde ce qu'il a changé ; si deux personnes changent le même texte, le dernier enregistré l'emporte (l'autre reste dans l'historique des versions)
+  function fusionN(base, moi, eux) {
+    const B = NT.lire(base), M = NT.lire(moi), X = NT.lire(eux);
+    for (const k of ['mots', 'syn']) for (const m of ['Activation', 'Étape', 'Clôture']) if (M[k][m] !== B[k][m]) { if (M[k][m] == null) delete X[k][m]; else X[k][m] = M[k][m] }
+    return NT.ec(X);
+  }
   // Écrit les seuls champs modifiés, sur la ligne relue juste avant. Rend la ligne enregistrée et les champs en conflit (valeur d'ailleurs gardée)
   async function modifier(id, base, moi) {
     for (let essai = 0; ; essai++) {
@@ -198,6 +209,7 @@
         if (eux.r[k] === base[k]) chg[k] = moi[k];
         else if (eux.r[k] === moi[k]) continue;
         else if (k === 'Journal') chg[k] = fusionJ(String(base[k]), String(moi[k]), String(eux.r[k]));
+        else if (k === 'NavetteTextes') chg[k] = fusionN(String(base[k]), String(moi[k]), String(eux.r[k]));
         else if (LIGNES.has(k)) chg[k] = fusion(String(base[k]), String(moi[k]), String(eux.r[k]), k === 'Suivi');
         else if (k !== 'ProchaineEcheance') conflits.push(k);
       }
@@ -229,5 +241,13 @@
     return (await rep.json().catch(() => ({}))).name || fichier.name;
   }
 
-  window.FACDATA = { get demo() { return S.demo }, get moi() { return S.moi || {} }, get compte() { return S.compte && S.compte.username }, connexion, verifier, annuaire, lireLignes, creer, modifier, versEquipe, versDemande, versLigne, CHAMPS, EQUIPE, auj, annee, fichiers, creerDossier, deposer, nomDossier, _test: { fusion, simple } };
+  // ---------- personnes formées (indicateur du CPOM) : une ligne par année, sans nom ----------
+  const FORMES = () => GR + '/sites/' + C.siteId + '/lists/' + C.formes + '/items';
+  async function lireFormes() { const o = {}; (await appel(FORMES() + '?$expand=fields&$top=200')).value.forEach(i => { o[i.fields.Title] = [+i.fields.Facilitateurs || 0, +i.fields.Mediateurs || 0] }); return o }
+  async function ecrireFormes(y, v) {
+    const l = (await appel(FORMES() + '?$expand=fields&$top=200')).value.find(i => i.fields.Title === String(y)), c = { Facilitateurs: v[0], Mediateurs: v[1] };
+    return l ? appel(FORMES() + '/' + l.id + '/fields', { method: 'PATCH', body: JSON.stringify(c) }) : appel(FORMES(), { method: 'POST', body: JSON.stringify({ fields: { Title: String(y), ...c } }) });
+  }
+
+  window.FACDATA = { get demo() { return S.demo }, get moi() { return S.moi || {} }, get compte() { return S.compte && S.compte.username }, connexion, verifier, annuaire, lireLignes, creer, modifier, versEquipe, versDemande, versLigne, CHAMPS, EQUIPE, auj, annee, fichiers, creerDossier, deposer, nomDossier, lireFormes, ecrireFormes, _test: { fusion, simple, NT, fusionN } };
 })();

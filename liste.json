@@ -367,6 +367,11 @@
    "type": "Note"
   },
   {
+   "nom": "NavetteTextes",
+   "titre": "Fiche navette, textes en préparation",
+   "type": "Note"
+  },
+  {
    "nom": "Dossier",
    "titre": "Dossier (année/équipe)",
    "type": "Text"
