@@ -1,0 +1,280 @@
+/* Affichage sur téléphone et tablette. Chargé par index.html, seulement sur petit écran ou écran tactile. */
+@media (pointer: coarse) {
+  .btn,
+  .ong button,
+  .seg button,
+  .net button,
+  .rad .ch label {
+    min-height: 40px;
+  }
+  .rad .ch label {
+    display: inline-flex;
+    align-items: center;
+  }
+  .amb button {
+    width: 36px;
+    height: 36px;
+  }
+}
+/* Tablette : les six onglets tiennent sur une ligne */
+@media (min-width: 701px) and (max-width: 900px) {
+  .ong.cl {
+    flex-wrap: nowrap;
+    padding: 0 4px;
+  }
+  .ong.cl button {
+    padding: 0 9px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .ong.cl .hx {
+    width: 14px;
+    margin-right: 6px;
+  }
+}
+@media (max-width: 700px) {
+  /* Haut de page sur une ligne ; le message d'état ne reste que s'il signale un problème */
+  header:not(.jp header) {
+    flex-wrap: wrap;
+    gap: 0 8px;
+    padding: 6px 12px 0;
+    min-height: 0;
+  }
+  #logo {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 8px;
+  }
+  #logo img {
+    height: 26px;
+    flex: none;
+  }
+  #logo h1 {
+    font-size: 15px;
+    line-height: 1.15;
+  }
+  #snap:not(.al) {
+    display: none;
+  }
+  #back:not([hidden]) {
+    font-size: 0;
+    gap: 0;
+    padding: 0;
+    width: 38px;
+    min-height: 38px;
+    justify-content: center;
+    display: inline-flex;
+    align-items: center;
+  }
+  #back .ic {
+    margin: 0;
+  }
+  .amb {
+    font-size: 0;
+    gap: 0;
+    margin: 0;
+  }
+  #new {
+    font-size: 0;
+    padding: 0 12px;
+    min-height: 38px;
+  }
+  #new::after {
+    content: "+ Nouvelle";
+    font-size: 13.5px;
+  }
+  #tabs {
+    gap: 0;
+    justify-content: space-between;
+  }
+  #tabs button {
+    min-height: 40px;
+    padding: 0 6px;
+  }
+  /* Filtres : étapes en quatre cases, statuts sur une ligne, année et recherche côte à côte */
+  .strip {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  #pipe {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    gap: 6px;
+  }
+  #pipe button {
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+    padding: 4px 1px;
+    font-size: 11.5px;
+    min-height: 48px;
+  }
+  #pipe .hx {
+    width: 22px;
+  }
+  #ex {
+    width: 100%;
+  }
+  #ex button {
+    flex: 1 0 auto;
+    justify-content: center;
+    padding: 0 8px;
+  }
+  #anb {
+    width: 150px;
+    height: 40px;
+    font-size: 12.5px;
+    padding: 0 9px;
+    white-space: nowrap;
+  }
+  .fnd {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+  .fnd input {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+  }
+  .raz.off {
+    display: none;
+  }
+  main {
+    padding: 0 12px 24px;
+  }
+  /* Tableau : la colonne Équipe reste en place quand on fait glisser */
+  .tb2 tr > :first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background-color: var(--bg);
+  }
+  .tb2 td:first-child {
+    min-width: 0;
+  }
+  .tb2 .eq {
+    gap: 7px;
+  }
+  .tb2 .eq .hx {
+    width: 24px;
+  }
+  .tb2 .eq > span {
+    max-width: 126px;
+  }
+  .tb2 td {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+  /* Carte : la liste des dossiers d'abord, puis la carte, puis les départements */
+  .map .R {
+    order: -2;
+  }
+  .map .M {
+    order: -1;
+  }
+  /* Kanban : étapes les unes sous les autres */
+  .kan {
+    grid-template-columns: minmax(0, 1fr);
+    overflow: visible;
+  }
+  .col {
+    min-height: 0;
+  }
+  .col .it {
+    height: auto;
+    min-height: 0;
+  }
+  /* Dossier : boutons sur une ligne */
+  .fh .row {
+    gap: 6px;
+  }
+  .fh .btn {
+    padding: 0 10px;
+    font-size: 12.5px;
+  }
+  .fh .btn .ic {
+    display: none;
+  }
+  /* Dossier : les six onglets visibles, sur deux lignes */
+  .ong.cl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    overflow: visible;
+    padding: 0;
+    margin-bottom: 8px;
+  }
+  .ong.cl span {
+    border-bottom: 1px solid var(--line);
+    border-radius: 9px;
+    min-width: 0;
+  }
+  .ong.cl button {
+    width: 100%;
+    justify-content: center;
+    padding: 0 3px;
+    font-size: 12.5px;
+    min-height: 42px;
+    white-space: nowrap;
+  }
+  .ong.cl .hx {
+    width: 13px;
+    margin-right: 5px;
+  }
+  .ong.cl .nb {
+    margin-left: 4px;
+  }
+  .ong.cl em {
+    padding: 0 5px;
+    margin-left: 4px;
+    font-size: 0;
+    width: 9px;
+    height: 9px;
+  }
+  .vc {
+    padding: 14px 12px;
+  }
+  /* Documents */
+  .yr {
+    flex-wrap: wrap;
+  }
+  .yr small {
+    flex: 1 1 120px;
+    min-width: 0;
+  }
+  .yr .btn {
+    flex: none;
+    white-space: nowrap;
+  }
+  .yr select {
+    max-width: 100%;
+  }
+  /* Journal : types d'échange assez grands pour le doigt */
+  .jp {
+    padding: 14px 12px;
+  }
+  .pf .ty {
+    width: 100%;
+    margin: 0;
+    gap: 4px;
+  }
+  .pf .ty label {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #d3dae3;
+  }
+  .pf .ty .ic {
+    width: 20px;
+    height: 20px;
+  }
+  .pf .l2 .go {
+    margin-left: auto;
+  }
+  /* Fenêtres de saisie */
+  dialog {
+    width: calc(100vw - 16px);
+    max-width: none;
+  }
+}

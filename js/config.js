@@ -12,8 +12,6 @@ window.FACONFIG = {
   formes: '28031fab-73fe-425f-adfe-2be628417064',   // liste « Personnes formees facilitation », une ligne par année
   dossiers: 'PACTE/FACILITATION',                   // puis /<année>/<équipe>
   rafraichir: 300000,                               // relecture toutes les 5 minutes
-  neuf: true,                                       // nouveautés du 30/12/2026 actives aussi dans la vraie appli (false : démonstration seulement)
   claude: 'https://claude.ai/project/019f6596-0250-7486-816b-cbf760267865', // projet FACILITATION, réservé à ses membres
-  suite: true,
   scopes: ['User.Read', 'Sites.ReadWrite.All']
 };

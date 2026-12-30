@@ -3,7 +3,52 @@
 Appli web de pilotage de la facilitation des équipes de MSP : carte, tableau, Kanban, indicateurs, fiche équipe et fiche navette.
 Même socle que VPS et TREMPLIN : page web sans serveur, connexion Microsoft Entra ID, données dans une liste SharePoint.
 
-Adresse prévue : https://apps.femas-hdf.fr/FACILITATION/. Démonstration (données fictives, sans connexion ni écriture) : ajouter `?demo`.
+Adresse : https://apps.femas-hdf.fr/FACILITATION/. Démonstration (données fictives, sans connexion ni écriture) : ajouter `?demo`.
+
+## Organisation du code
+Pas d'outil de fabrication : les fichiers du dépôt sont ceux que le navigateur lit. Pour changer l'appli, ouvrir le fichier du sujet.
+
+| Fichier | Rôle |
+|---|---|
+| `index.html` | page d'accueil de l'appli : en-tête, zones vides, liste des fichiers à charger (l'ordre compte) |
+| `css/appli.css`, `css/telephone.css` | mise en forme ; adaptation au téléphone et au tactile |
+| `js/config.js` | réglages : adresses des listes et des dossiers |
+| `js/donnees.js` | connexion Microsoft, lecture et écriture SharePoint |
+| `js/carte-contours.js` | contours des départements et des arrondissements, pour dessiner la carte |
+| `js/outils.js` | petits outils partagés : recherche dans la page, dates, textes, date du jour |
+| `js/demandes.js` | listes de choix, équipes et demandes, filtres, alertes, choses à faire, carte d'une demande |
+| `js/bilan.js` | bilan avec l'équipe : état, et règle des trois mois après le plan d'action |
+| `js/navette-textes.js` | fiche navette : rubriques par moment, textes proposés, pièces à demander |
+| `js/documents.js` | documents SharePoint : lecture des dossiers, tri, dépôt |
+| `js/word.js` | fabrication des fichiers Word (journal, passage long, fiche navette) |
+| `js/journal.js` | journal : saisie, affichage, limite de 1 500 caractères, copie Word |
+| `js/identite.js` | carte d'identité de l'équipe et fiche identité à transmettre |
+| `js/ecarts.js` | alerte quand deux dossiers d'une même équipe ne disent pas la même chose |
+| `js/claude.js` | bouton « Demander à Claude » |
+| `js/navette.js` | fiche navette : contenu, affichage, textes en préparation |
+| `js/dossier.js` | écran d'un dossier : en-tête, étapes, onglets, suivi |
+| `js/ecran-carte.js` | écran Carte |
+| `js/ecran-tableau.js` | écrans Tableau et Kanban |
+| `js/ecran-indicateurs.js` | écran Indicateurs |
+| `js/interface.js` | affichage de l'écran en cours, retour, messages, copie, ambiance claire ou sombre |
+| `js/formulaires.js` | fenêtres de saisie |
+| `js/actions.js` | clics, saisies, clavier et glisser-déposer |
+| `js/enregistrement.js` | lecture et enregistrement dans la liste SharePoint |
+| `js/referents.js` | référents FEMAS : choix et affichage |
+| `js/demarrage.js` | lancement de l'appli et relecture régulière |
+
+## Lexique
+Noms courts des informations, dans `equipes` (notée `e`) et `demandes` (notée `f`) :
+
+| Équipe | | Demande | |
+|---|---|---|---|
+| `e.ct` | contacts | `f.sv` | suivi, avec le récit du journal (`r`) |
+| `e.pro` | professions | `f.ech` | échéances |
+| `e.ps` | projet de santé | `f.act` | actions |
+| `e.ri` | règlement intérieur | `f.nv` | fiches navettes envoyées |
+| `e.docs` | documents | `f.br` | fiches navettes en préparation |
+| `e.aut` | autres demandes à la FEMAS | `f.j` | dates des étapes franchies |
+| `e.ecarts` | écarts entre deux dossiers | `f.e` | numéro de l'équipe |
 
 ## Où sont les données
 | Donnée | Emplacement | Accès par l'appli |
@@ -21,6 +66,8 @@ Champs à une information par ligne :
 - **Suivi** : `JJ/MM/AA : Type, texte (1,5 h)`, la plus récente en tête
 - **Echeances** : `JJ/MM/AA : Type, objet`
 - **Actions** : `FEMAS : texte` ou `Équipe : texte`
+- **Journal** : un bloc par passage, `=== <ligne du Suivi>`, puis `Présents :`, `Écrit par :`, `Modifié par :`, une ligne vide et le récit
+- **NavetteTextes** : textes en préparation, un bloc par rubrique
 - **Navettes** : `JJ/MM/AA : Activation, retour JJ/MM/AA : texte`
 - **Contacts** : `Nom ; Prénom ; Fonction ; Profession ; Téléphone ; Mail`
 - **AutresDemandes** : `JJ/MM/AA : objet (état)`
@@ -40,5 +87,6 @@ Une ligne écrite autrement à la main est conservée telle quelle.
 - Tout texte venant des données est échappé ; seuls les liens `https://` sont ouverts.
 
 ## Essayer et publier
+Toujours essayer en démonstration (`?demo`) avant de publier.
 - `python3 -m http.server 5173`, puis http://localhost:5173
-- `./publier.sh "message"`
+- `./publier.sh "message"` : contrôle le code, change le numéro de version, publie
