@@ -12,9 +12,9 @@ window.FACONFIG = {
   formes: '28031fab-73fe-425f-adfe-2be628417064',   // liste « Personnes formees facilitation », une ligne par année
   dossiers: 'PACTE/FACILITATION',                   // puis /<année>/<équipe>
   rafraichir: 300000,                               // relecture toutes les 5 minutes
-  neuf: false,                                      // nouveautés visibles dans la démonstration seulement tant que ce réglage est à false
+  neuf: true,                                       // nouveautés du 30/12/2026 actives aussi dans la vraie appli (false : démonstration seulement)
   scopes: ['User.Read', 'Sites.ReadWrite.All']
 };
 
-// Affichage sur téléphone et tablette : suit le réglage « neuf » (démonstration seulement tant qu'il est à false).
+// Affichage sur téléphone et tablette : suit le réglage « neuf ».
 if (window.FACONFIG.neuf || /[?&]demo\b/.test(location.search)) addEventListener('DOMContentLoaded', () => document.body.appendChild(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'telephone.css' })));
