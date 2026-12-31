@@ -3345,3 +3345,12 @@ dialog .fg .wide {
     padding: 0 14px 0 13px;
   }
 }
+
+/* La légende ne couvre jamais la carte : la zone dessinée s'arrête au-dessus d'elle
+   (légende sur une ligne, 12 px du bas + ~18 px de haut + 10 px d'air). */
+.map svg.r {
+  height: calc(100% - 40px);
+}
+.leg {
+  white-space: nowrap;
+}
