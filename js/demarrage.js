@@ -67,3 +67,6 @@ document.addEventListener('visibilitychange', () => {
   verif();
   setInterval(verif, 600000);
 })();
+
+// Trois blocs de l'écran Carte en tiers, largeurs réglables (module commun avec VPS : js/colonnes.js)
+BLOCS.surveiller('.map', 'fac-colonnes', 1001);
